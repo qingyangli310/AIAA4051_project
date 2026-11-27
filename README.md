@@ -69,3 +69,14 @@ V6 使用相同的冻结 ID/OOD 输入，其模型与解码参数记录在
   不下载权重，也会拒绝尚未从 Git LFS 物化的指针文件。
 
 冻结版本为 `project6-6x6-seed42-20261116`。共享 Train/Dev 分别有 17,510 和 2,517 条基础记录。Part 1 历史训练子集总计 4,000 条（Generation 1,000、Verification 1,500、Repair 1,500）。最终数据预算使用 Generation 2,000、Verification 1,000、Repair 1,000；Dev 使用 100 / 50 / 50。历史数据与最终数据不得混成一次正式实验。冻结 ID/OOD 条件有 162 组配对。
+
+### 正式结果只读审计
+
+从仓库根目录执行：
+
+```bash
+python scripts/audit_final_pipeline_results.py
+python scripts/analyze_final_pipeline_pairs.py
+```
+
+脚本读取冻结 Manifest 与正式 v4 ID/OOD 逐样本记录，将审计和配对统计输出到 stdout。解读见 `report/REPORT_OUTLINE.md` 和 `docs/MEMBER_A_FINAL_AUDIT_HANDOFF.md`。
