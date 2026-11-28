@@ -1,0 +1,252 @@
+{
+  "protocol": "text_pairs_v7",
+  "train_sha256": "5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd",
+  "train_data": {
+    "protocol": "obstacle_pairs_v5",
+    "source_train_sha256": "0bee398831c69bb9aa3ee7ae8f4605230bb076ed583a6fdccf490997efdc3c62",
+    "source_split_sha256": "50791781a6d76077cd32f2cb2e411750484d0840d291e88c6431c07936fb3b7a",
+    "sha256": {
+      "verification_train.jsonl": "5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd",
+      "verification_dev.jsonl": "24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e"
+    },
+    "target_pairs": 150,
+    "counterfactual_pairs": 150,
+    "counterfactual_rows": 300,
+    "pair_source_origins": {
+      "v9_train_mined": 110,
+      "controlled_counterexample": 40
+    },
+    "train_labels": {
+      "valid": 500,
+      "out_of_bounds": 100,
+      "invalid_action_token": 75,
+      "obstacle_collision": 250,
+      "goal_not_reached": 75
+    },
+    "train_rows": 1000,
+    "retained_v9_rows": 125,
+    "excluded_dev_test_environment_count": 245
+  },
+  "dev_sha256": "24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e",
+  "init_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+  "supervised_tags": {
+    "ok": 4143,
+    "obstacle_collision": 250,
+    "out_of_bounds": 100,
+    "invalid_action_token": 75,
+    "goal_not_reached": 75
+  },
+  "seed": 42,
+  "epochs": 3,
+  "batch_size": 4,
+  "lr": 0.0002,
+  "optimizer": "AdamW",
+  "weight_rule": "inverse square root of train tag count",
+  "torch_version": "2.9.1+cu128",
+  "transformers_version": "4.57.6",
+  "device": "NVIDIA H100 80GB HBM3",
+  "bf16": true,
+  "collision_pairs": 150,
+  "pair_loss_weight": 0.5,
+  "selected_epoch": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.168137375175953,
+      "pair_loss": 1.322038349204176,
+      "dev": {
+        "examples": 50,
+        "parse_rate": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "accuracy": 0.5,
+        "invalid_count": 25,
+        "valid_count": 25,
+        "invalid_recall": 1.0,
+        "exact_feedback_count": 7,
+        "exact_feedback_rate": 0.28,
+        "first_error_accuracy": 0.28,
+        "reason_accuracy": 0.36,
+        "valid_recall": 0.0,
+        "false_accept_count": 0,
+        "confusion": {
+          "invalid->False": 25,
+          "valid->False": 25
+        },
+        "per_reason": {
+          "goal_not_reached": {
+            "count": 2,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 2,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          },
+          "invalid_action_token": {
+            "count": 3,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 3,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          },
+          "obstacle_collision": {
+            "count": 15,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 0,
+            "exact_feedback_rate": 0.0,
+            "first_error_accuracy": 0.0,
+            "reason_accuracy": 0.0
+          },
+          "out_of_bounds": {
+            "count": 5,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 2,
+            "exact_feedback_rate": 0.4,
+            "first_error_accuracy": 0.4,
+            "reason_accuracy": 0.8
+          }
+        },
+        "paired_both_correct": 0.0,
+        "pairs_scored": 20
+      },
+      "selection": [
+        0.0,
+        0.3333333333333333,
+        0.28
+      ]
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8480133798271418,
+      "pair_loss": 1.3081372933728355,
+      "dev": {
+        "examples": 50,
+        "parse_rate": 1.0,
+        "macro_f1": 0.6155585707824514,
+        "accuracy": 0.66,
+        "invalid_count": 25,
+        "valid_count": 25,
+        "invalid_recall": 0.32,
+        "exact_feedback_count": 8,
+        "exact_feedback_rate": 0.32,
+        "first_error_accuracy": 0.32,
+        "reason_accuracy": 0.32,
+        "valid_recall": 1.0,
+        "false_accept_count": 17,
+        "confusion": {
+          "invalid->True": 17,
+          "valid->True": 25,
+          "invalid->False": 8
+        },
+        "per_reason": {
+          "goal_not_reached": {
+            "count": 2,
+            "invalid_recall": 0.0,
+            "exact_feedback_count": 0,
+            "exact_feedback_rate": 0.0,
+            "first_error_accuracy": 0.0,
+            "reason_accuracy": 0.0
+          },
+          "invalid_action_token": {
+            "count": 3,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 3,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          },
+          "obstacle_collision": {
+            "count": 15,
+            "invalid_recall": 0.0,
+            "exact_feedback_count": 0,
+            "exact_feedback_rate": 0.0,
+            "first_error_accuracy": 0.0,
+            "reason_accuracy": 0.0
+          },
+          "out_of_bounds": {
+            "count": 5,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 5,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          }
+        },
+        "paired_both_correct": 0.25,
+        "pairs_scored": 20
+      },
+      "selection": [
+        0.0,
+        0.6155585707824514,
+        0.32
+      ]
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8044936870038509,
+      "pair_loss": 1.311233899255437,
+      "dev": {
+        "examples": 50,
+        "parse_rate": 1.0,
+        "macro_f1": 0.5659722222222222,
+        "accuracy": 0.6,
+        "invalid_count": 25,
+        "valid_count": 25,
+        "invalid_recall": 0.32,
+        "exact_feedback_count": 8,
+        "exact_feedback_rate": 0.32,
+        "first_error_accuracy": 0.32,
+        "reason_accuracy": 0.32,
+        "valid_recall": 0.88,
+        "false_accept_count": 17,
+        "confusion": {
+          "invalid->True": 17,
+          "valid->True": 22,
+          "invalid->False": 8,
+          "valid->False": 3
+        },
+        "per_reason": {
+          "goal_not_reached": {
+            "count": 2,
+            "invalid_recall": 0.0,
+            "exact_feedback_count": 0,
+            "exact_feedback_rate": 0.0,
+            "first_error_accuracy": 0.0,
+            "reason_accuracy": 0.0
+          },
+          "invalid_action_token": {
+            "count": 3,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 3,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          },
+          "obstacle_collision": {
+            "count": 15,
+            "invalid_recall": 0.0,
+            "exact_feedback_count": 0,
+            "exact_feedback_rate": 0.0,
+            "first_error_accuracy": 0.0,
+            "reason_accuracy": 0.0
+          },
+          "out_of_bounds": {
+            "count": 5,
+            "invalid_recall": 1.0,
+            "exact_feedback_count": 5,
+            "exact_feedback_rate": 1.0,
+            "first_error_accuracy": 1.0,
+            "reason_accuracy": 1.0
+          }
+        },
+        "paired_both_correct": 0.25,
+        "pairs_scored": 20
+      },
+      "selection": [
+        0.0,
+        0.5659722222222222,
+        0.32
+      ]
+    }
+  ]
+}
