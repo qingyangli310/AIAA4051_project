@@ -126,6 +126,16 @@ def summarize(
         )
         by_condition[condition] = {
             "metrics": evaluate_records(metric_rows),
+            "path_outcomes": {
+                "repair_attempts": sum(
+                    record["branches"][condition]["routing_status"] == "repair_attempted"
+                    for record in successful_records
+                ),
+                "recovered_failures": sum(row["repair_success"] for row in metric_rows),
+                "regressed_successes": sum(
+                    row["candidate_valid"] and not row["final_success"] for row in metric_rows
+                ),
+            },
             "error_reason_accuracy": (
                 reason_correct / len(reason_eligible) if reason_eligible else None
             ),
@@ -165,9 +175,18 @@ def build_components(args: argparse.Namespace) -> tuple[Any, Any, Any, Any]:
         if args.candidate_source == "generator"
         else None
     )
-    verifier_runner = TransformersTextGenerator(
-        args.verifier_checkpoint, device=args.device
-    )
+    if args.verifier_mode == "text_v9":
+        from src.models.text_verifier_v9 import TextVerifierV9
+
+        verifier = TextVerifierV9(
+            args.verifier_base_checkpoint, args.verifier_checkpoint, device=args.device
+        )
+    else:
+        verifier = Seq2SeqVerifierAdapter(
+            TransformersTextGenerator(args.verifier_checkpoint, device=args.device),
+            max_new_tokens=args.verifier_max_new_tokens,
+            checkpoint_id=str(args.verifier_checkpoint),
+        )
     repair_runner = TransformersTextGenerator(args.repair_checkpoint, device=args.device)
     no_feedback_repair_runner = (
         TransformersTextGenerator(
@@ -208,11 +227,7 @@ def build_components(args: argparse.Namespace) -> tuple[Any, Any, Any, Any]:
             if generator_runner is not None
             else None
         ),
-        Seq2SeqVerifierAdapter(
-            verifier_runner,
-            max_new_tokens=args.verifier_max_new_tokens,
-            checkpoint_id=str(args.verifier_checkpoint),
-        ),
+        verifier,
         repairer,
         executor,
     )
@@ -252,7 +267,15 @@ def main() -> int:
     parser.add_argument("--symbolic", action="store_true")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--generator-checkpoint", type=Path)
-    parser.add_argument("--verifier-checkpoint", type=Path)
+    parser.add_argument("--verifier-mode", choices=("seq2seq", "text_v9"), default="seq2seq")
+    parser.add_argument(
+        "--verifier-checkpoint", type=Path,
+        help="Verifier checkpoint, or v7 movement encoder and head directory in text_v9 mode.",
+    )
+    parser.add_argument(
+        "--verifier-base-checkpoint", type=Path,
+        help="Original local Flan-T5-base checkpoint required in text_v9 mode.",
+    )
     parser.add_argument("--repair-checkpoint", type=Path)
     parser.add_argument(
         "--no-feedback-repair-checkpoint",
@@ -279,6 +302,16 @@ def main() -> int:
     parser.add_argument("--verifier-max-new-tokens", type=int, default=128)
     parser.add_argument("--repair-max-new-tokens", type=int, default=128)
     args = parser.parse_args()
+
+    if args.verifier_mode == "text_v9":
+        if args.symbolic:
+            parser.error("--verifier-mode text_v9 requires real-model inference")
+        if args.split == "test":
+            parser.error("text_v9 is available for Dev and diagnostic runs until its checkpoints are covered by the locked protocol")
+        if args.verifier_base_checkpoint is None:
+            parser.error("--verifier-mode text_v9 requires --verifier-base-checkpoint")
+    elif args.verifier_base_checkpoint is not None:
+        parser.error("--verifier-base-checkpoint requires --verifier-mode text_v9")
 
     if args.split == "test" and not args.confirm_frozen_test:
         raise RuntimeError(
@@ -329,6 +362,7 @@ def main() -> int:
         "scope": args.split,
         "formal_test": args.split == "test",
         "symbolic_reference": args.symbolic,
+        "verifier_mode": None if args.symbolic else args.verifier_mode,
         "candidate_source": args.candidate_source,
         "candidate_condition": args.candidate_condition,
         "data": str(args.data),
@@ -357,6 +391,16 @@ def main() -> int:
         "elapsed_seconds": elapsed,
         "summary": summarize(records, conditions),
     }
+    if args.verifier_mode == "text_v9":
+        from src.models.text_verifier_v9 import BASE_FLAN_SHA, COORDINATE_THRESHOLD, digest
+
+        report["text_verifier_v9"] = {
+            "base_checkpoint": str(args.verifier_base_checkpoint),
+            "base_flan_sha256": BASE_FLAN_SHA,
+            "movement_sha256": digest(args.verifier_checkpoint / "model.safetensors"),
+            "movement_head_sha256": digest(args.verifier_checkpoint / "step_head.safetensors"),
+            "coordinate_threshold": COORDINATE_THRESHOLD,
+        }
 
     args.output.mkdir(parents=True)
     (args.output / "records.jsonl").write_text(

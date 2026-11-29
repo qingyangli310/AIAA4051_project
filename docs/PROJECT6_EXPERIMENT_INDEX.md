@@ -18,6 +18,7 @@
 | Repair 探索性 Dev 消融 | Feedback suffix v5 | [结果](../results/full_pipeline_dev_flan_v5_suffix/README.md)。只用 Train/Dev，500 feedback Train、50 探索性 Dev，3 epochs。Dev100 correct executor 69%、shuffled 66%、独立 no-feedback v4 68%；34 个自然失败的 suffix 全部可解析，但仅修好 3 个。未采纳 v5，未重跑已曝光的正式 Test。 |
 | 补充 ID/OOD 诊断 | Repair v4/v5 | [结果与限制](../results/supplemental_id_ood_diagnostics/README.md)。新构造的配对 ID/OOD 各 162 条，三类最终错误原因各 54 条；所有运行 0 异常。v4 correct feedback：ID 80/162、OOD 57/162，高于 shuffled 的 69/162、51/162，但低于独立 no-feedback 的 87/162、76/162。v5 suffix 仅 17/162、10/162，未采纳。该集使用已曝光环境，只能作为补充诊断，不能替代正式盲测。 |
 | 文本 Verifier Dev 联调 | Generator v9 + Verifier v9 | [实时 Dev100 结果](../results/generator_v9_verifier_text_v9_dev100/README.md)与[复现说明](VERIFIER_TEXT_V9_RUNBOOK.md)。34/34 撞墙被拦下，32/34 精确定位，61/66 合法路径正确放行。覆盖生成与验证。 |
+| 三模型 Dev 联调 | Generator v9 + Verifier v9 + Repair v4 | [HPC 实测](../results/full_pipeline_dev_text_verifier_v9_repair_v4/README.md)。Direct 66%、self-feedback 75%、executor-feedback 78%。模型反馈修好 11 条、修坏 2 条，净增 9 条。100/100 完成、0 异常。 |
 | 联调 Pilot | C `6e3c5e9` | [40 ID × 三种条件](MEMBER_C_20261115_16_HANDOFF.md)。使用真实 Executor 与 Mock 模型。 |
 | 历史联调 | B `64c49da` | [Day 13](member_b_day13_delivery.md)。8 条往返样例和历史日志，由原分支复现。 |
 | 历史 Pilot | A legacy A-4 / Nov14 | `data/samples/legacy_a4_pilot/` 和 `data/samples/nov14_pilot/`。用途和限制见对应 manifest 与交接。 |
