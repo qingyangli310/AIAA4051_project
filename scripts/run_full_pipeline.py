@@ -188,6 +188,7 @@ def build_components(args: argparse.Namespace) -> tuple[Any, Any, Any, Any]:
             checkpoint_id=str(args.verifier_checkpoint),
         )
     repair_runner = TransformersTextGenerator(args.repair_checkpoint, device=args.device)
+    repair_runner.repair_num_beams = args.repair_num_beams
     no_feedback_repair_runner = (
         TransformersTextGenerator(
             args.no_feedback_repair_checkpoint, device=args.device
@@ -239,6 +240,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--split", choices=("diagnostic", "dev", "test"), default="dev")
     parser.add_argument("--confirm-frozen-test", action="store_true")
+    parser.add_argument("--posthoc-test", action="store_true",
+                        help="Explicitly label a rerun of previously exposed frozen Test.")
     parser.add_argument("--protocol-config", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument(
@@ -293,7 +296,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--repair-prompt-protocol",
-        choices=("standard", "feedback_localized_v1", "suffix_v1"),
+        choices=("standard", "feedback_localized_v1", "suffix_v1", "resume_trace_v1"),
         default="standard",
     )
     parser.add_argument("--no-feedback-repair-output-format", choices=("plan", "trace_only"))
@@ -301,12 +304,13 @@ def main() -> int:
     parser.add_argument("--generator-max-new-tokens", type=int, default=128)
     parser.add_argument("--verifier-max-new-tokens", type=int, default=128)
     parser.add_argument("--repair-max-new-tokens", type=int, default=128)
+    parser.add_argument("--repair-num-beams", type=int, default=1)
     args = parser.parse_args()
 
     if args.verifier_mode == "text_v9":
         if args.symbolic:
             parser.error("--verifier-mode text_v9 requires real-model inference")
-        if args.split == "test":
+        if args.split == "test" and not args.posthoc_test:
             parser.error("text_v9 is available for Dev and diagnostic runs until its checkpoints are covered by the locked protocol")
         if args.verifier_base_checkpoint is None:
             parser.error("--verifier-mode text_v9 requires --verifier-base-checkpoint")
@@ -334,6 +338,28 @@ def main() -> int:
             load_protocol(args.protocol_config),
             require_ready=args.split == "test",
         )
+    if args.posthoc_test:
+        if args.split != "test":
+            parser.error("--posthoc-test requires --split test")
+        config = load_protocol(args.protocol_config)
+        if config.get("evaluation_status") != "posthoc_exposed_test":
+            raise ValueError("posthoc evaluation requires a matching locked protocol")
+        pinned = config['task_models']
+        paths = [('repair', args.repair_checkpoint)]
+        if args.candidate_source == 'generator':
+            paths.append(('generation', args.generator_checkpoint))
+        paths.append(('verification', args.verifier_checkpoint))
+        for task, path in paths:
+            if sha256(path / 'model.safetensors') != pinned[task]['checkpoint_sha256']:
+                raise ValueError(f'{task} checkpoint does not match locked protocol')
+        if args.verifier_mode == 'text_v9':
+            v9 = config['text_verifier_v9']
+            if sha256(args.verifier_checkpoint / 'step_head.safetensors') != v9['movement_head_sha256']:
+                raise ValueError('v7 head hash mismatch')
+            if sha256(args.verifier_base_checkpoint / 'model.safetensors') != v9['base_flan_sha256']:
+                raise ValueError('base Flan hash mismatch')
+        if args.repair_num_beams != config['decoding']['repair_num_beams'] or args.repair_prompt_protocol != config['decoding']['repair_prompt_protocol']:
+            raise ValueError('Repair decoding differs from locked protocol')
     if args.candidate_source == "dataset":
         rows = load_candidate_records(
             args.data,
@@ -360,7 +386,8 @@ def main() -> int:
     report = {
         "status": "complete",
         "scope": args.split,
-        "formal_test": args.split == "test",
+        "formal_test": args.split == "test" and not args.posthoc_test,
+        "posthoc_exposed_test": args.posthoc_test,
         "symbolic_reference": args.symbolic,
         "verifier_mode": None if args.symbolic else args.verifier_mode,
         "candidate_source": args.candidate_source,
@@ -382,6 +409,7 @@ def main() -> int:
         "decoding": {
             "do_sample": False,
             "num_beams": 1,
+            "repair_num_beams": args.repair_num_beams,
             "generator_max_new_tokens": args.generator_max_new_tokens,
             "verifier_max_new_tokens": args.verifier_max_new_tokens,
             "repair_max_new_tokens": args.repair_max_new_tokens,

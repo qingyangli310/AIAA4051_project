@@ -1,0 +1,36 @@
+{
+  "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+  "status": "locked",
+  "evaluation_status": "posthoc_exposed_test",
+  "primary_model": {"family": "google/flan-t5-base"},
+  "training_examples": {"generation": 2000, "verification": 1000, "repair": 1000},
+  "dev_examples": {"generation": 100, "verification": 50, "repair": 50},
+  "test_examples": {"id": 162, "ood": 162},
+  "epochs": {"generation": 3, "verification": 3, "repair": 3},
+  "task_models": {
+    "generation": {
+      "base_model_family": "google/flan-t5-base",
+      "checkpoint": "/data/liqingyang/project6_verify_20261123/artifacts/generation_trace_v9/checkpoint-final",
+      "checkpoint_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+    },
+    "verification": {
+      "base_model_family": "google/flan-t5-base",
+      "checkpoint": "/data/liqingyang/project6_repair_v6_20261201/artifacts/verifier_v7/checkpoint-best",
+      "checkpoint_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+    },
+    "repair": {
+      "base_model_family": "google/flan-t5-base",
+      "checkpoint": "/data/liqingyang/project6_repair_v6_20261201/results/repair_v6_resume/checkpoint-final",
+      "checkpoint_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+    }
+  },
+  "text_verifier_v9": {
+    "movement_head_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+    "base_flan_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+    "coordinate_threshold": -0.2637810707092285
+  },
+  "decoding": {"repair_num_beams": 4, "repair_prompt_protocol": "resume_trace_v1"}
+}

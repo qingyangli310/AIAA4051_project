@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "self_feedback": {
+      "examples": 100,
+      "success": 90,
+      "recovered": 26,
+      "regressed": 2,
+      "repair_attempts": 39,
+      "errors": 0,
+      "feedback_content_changed": 0
+    },
+    "executor_feedback": {
+      "examples": 100,
+      "success": 92,
+      "recovered": 26,
+      "regressed": 0,
+      "repair_attempts": 34,
+      "errors": 0,
+      "feedback_content_changed": 0
+    },
+    "shuffled_executor_feedback": {
+      "examples": 100,
+      "success": 77,
+      "recovered": 11,
+      "regressed": 0,
+      "repair_attempts": 26,
+      "errors": 8,
+      "feedback_content_changed": 32
+    }
+  },
+  "checkpoint": "results/repair_v6_resume/checkpoint-final",
+  "archive_sha256": "56257ce4a3ceb97c19418ea48706f8a364cb5d3817e1c219a1aa76de5a24b310",
+  "upstream": "Frozen archived Generator v9 and TextVerifierV9 outputs; only Repair is inferred live",
+  "protocol": "resume_trace_v1",
+  "decoding": {
+    "num_beams": 4,
+    "avoid_known_error": true,
+    "do_sample": false
+  }
+}

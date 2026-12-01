@@ -1,0 +1,465 @@
+{
+  "status": "complete",
+  "scope": "test",
+  "formal_test": false,
+  "posthoc_exposed_test": true,
+  "symbolic_reference": false,
+  "verifier_mode": "text_v9",
+  "candidate_source": "generator",
+  "candidate_condition": null,
+  "data": "data/part1/generation_id_test.jsonl",
+  "data_sha256": "295145cf0c082b8e34cefde5d3b272cdcfefbc3335ee6380e326c183f0176f72",
+  "conditions": [
+    "direct",
+    "self_feedback",
+    "executor_feedback",
+    "no_feedback"
+  ],
+  "protocol": {
+    "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+    "status": "locked",
+    "primary_model_family": "google/flan-t5-base",
+    "training_examples": {
+      "generation": 2000,
+      "verification": 1000,
+      "repair": 1000
+    },
+    "training_total": 4000,
+    "dev_examples": {
+      "generation": 100,
+      "verification": 50,
+      "repair": 50
+    },
+    "dev_total": 200,
+    "test_examples": {
+      "id": 162,
+      "ood": 162
+    },
+    "epochs": {
+      "generation": 3,
+      "verification": 3,
+      "repair": 3
+    },
+    "task_model_families": {
+      "generation": "google/flan-t5-base",
+      "verification": "google/flan-t5-base",
+      "repair": "google/flan-t5-base"
+    },
+    "ready_for_formal_test": true
+  },
+  "checkpoints": {
+    "generator": "/data/liqingyang/project6_verify_20261123/artifacts/generation_trace_v9/checkpoint-final",
+    "verifier": "/data/liqingyang/project6_repair_v6_20261201/artifacts/verifier_v7/checkpoint-best",
+    "repair": "/data/liqingyang/project6_repair_v6_20261201/results/repair_v6_resume/checkpoint-final",
+    "repair_no_feedback": "/data/liqingyang/project6_repair_v4_20261126/results/flan_repair_v4_no_feedback/checkpoint-final"
+  },
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repair_num_beams": 4,
+    "generator_max_new_tokens": 128,
+    "verifier_max_new_tokens": 128,
+    "repair_max_new_tokens": 128,
+    "repair_prompt_protocol": "resume_trace_v1",
+    "no_feedback_repair_prompt_protocol": "feedback_localized_v1"
+  },
+  "elapsed_seconds": 170.74193648807704,
+  "summary": {
+    "input_rows": 162,
+    "completed_rows": 162,
+    "error_rows": 0,
+    "conditions": {
+      "direct": {
+        "metrics": {
+          "examples": 162,
+          "success_rate": 0.7592592592592593,
+          "feasibility": 0.7592592592592593,
+          "verification_macro_f1": null,
+          "first_error_accuracy": null,
+          "repair_success_rate": 0.0,
+          "end_to_end_success_rate": 0.7592592592592593,
+          "mean_optimality": 0.9872241579558653,
+          "counts": {
+            "success": [
+              123,
+              162
+            ],
+            "feasible": [
+              123,
+              162
+            ],
+            "repair_success": [
+              0,
+              39
+            ],
+            "optimality_scored": 123,
+            "verification_scored": 0
+          }
+        },
+        "path_outcomes": {
+          "repair_attempts": 0,
+          "recovered_failures": 0,
+          "regressed_successes": 0
+        },
+        "error_reason_accuracy": null,
+        "error_reason_counts": [
+          0,
+          0
+        ],
+        "candidate_reason_counts": {
+          "success": 123,
+          "obstacle_collision": 39
+        },
+        "metrics_by_candidate_reason": {
+          "obstacle_collision": {
+            "examples": 39,
+            "success_rate": 0.0,
+            "feasibility": 0.0,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": 0.0,
+            "end_to_end_success_rate": 0.0,
+            "mean_optimality": null,
+            "counts": {
+              "success": [
+                0,
+                39
+              ],
+              "feasible": [
+                0,
+                39
+              ],
+              "repair_success": [
+                0,
+                39
+              ],
+              "optimality_scored": 0,
+              "verification_scored": 0
+            }
+          },
+          "success": {
+            "examples": 123,
+            "success_rate": 1.0,
+            "feasibility": 1.0,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": null,
+            "end_to_end_success_rate": 1.0,
+            "mean_optimality": 0.9872241579558653,
+            "counts": {
+              "success": [
+                123,
+                123
+              ],
+              "feasible": [
+                123,
+                123
+              ],
+              "repair_success": [
+                0,
+                0
+              ],
+              "optimality_scored": 123,
+              "verification_scored": 0
+            }
+          }
+        }
+      },
+      "self_feedback": {
+        "metrics": {
+          "examples": 162,
+          "success_rate": 0.9074074074074074,
+          "feasibility": 0.9074074074074074,
+          "verification_macro_f1": 0.9006744328632741,
+          "first_error_accuracy": 0.9487179487179487,
+          "repair_success_rate": 0.7435897435897436,
+          "end_to_end_success_rate": 0.9074074074074074,
+          "mean_optimality": 0.9655161920468042,
+          "counts": {
+            "success": [
+              147,
+              162
+            ],
+            "feasible": [
+              147,
+              162
+            ],
+            "repair_success": [
+              29,
+              39
+            ],
+            "optimality_scored": 147,
+            "verification_scored": 162
+          }
+        },
+        "path_outcomes": {
+          "repair_attempts": 52,
+          "recovered_failures": 29,
+          "regressed_successes": 5
+        },
+        "error_reason_accuracy": 1.0,
+        "error_reason_counts": [
+          39,
+          39
+        ],
+        "candidate_reason_counts": {
+          "success": 123,
+          "obstacle_collision": 39
+        },
+        "metrics_by_candidate_reason": {
+          "obstacle_collision": {
+            "examples": 39,
+            "success_rate": 0.7435897435897436,
+            "feasibility": 0.7435897435897436,
+            "verification_macro_f1": 0.5,
+            "first_error_accuracy": 0.9487179487179487,
+            "repair_success_rate": 0.7435897435897436,
+            "end_to_end_success_rate": 0.7435897435897436,
+            "mean_optimality": 0.9074414091655472,
+            "counts": {
+              "success": [
+                29,
+                39
+              ],
+              "feasible": [
+                29,
+                39
+              ],
+              "repair_success": [
+                29,
+                39
+              ],
+              "optimality_scored": 29,
+              "verification_scored": 39
+            }
+          },
+          "success": {
+            "examples": 123,
+            "success_rate": 0.959349593495935,
+            "feasibility": 0.959349593495935,
+            "verification_macro_f1": 0.4721030042918455,
+            "first_error_accuracy": null,
+            "repair_success_rate": null,
+            "end_to_end_success_rate": 0.959349593495935,
+            "mean_optimality": 0.9797888081786387,
+            "counts": {
+              "success": [
+                118,
+                123
+              ],
+              "feasible": [
+                118,
+                123
+              ],
+              "repair_success": [
+                0,
+                0
+              ],
+              "optimality_scored": 118,
+              "verification_scored": 123
+            }
+          }
+        }
+      },
+      "executor_feedback": {
+        "metrics": {
+          "examples": 162,
+          "success_rate": 0.9444444444444444,
+          "feasibility": 0.9444444444444444,
+          "verification_macro_f1": null,
+          "first_error_accuracy": null,
+          "repair_success_rate": 0.7692307692307693,
+          "end_to_end_success_rate": 0.9444444444444444,
+          "mean_optimality": 0.9708782502900148,
+          "counts": {
+            "success": [
+              153,
+              162
+            ],
+            "feasible": [
+              153,
+              162
+            ],
+            "repair_success": [
+              30,
+              39
+            ],
+            "optimality_scored": 153,
+            "verification_scored": 0
+          }
+        },
+        "path_outcomes": {
+          "repair_attempts": 39,
+          "recovered_failures": 30,
+          "regressed_successes": 0
+        },
+        "error_reason_accuracy": null,
+        "error_reason_counts": [
+          0,
+          0
+        ],
+        "candidate_reason_counts": {
+          "success": 123,
+          "obstacle_collision": 39
+        },
+        "metrics_by_candidate_reason": {
+          "obstacle_collision": {
+            "examples": 39,
+            "success_rate": 0.7692307692307693,
+            "feasibility": 0.7692307692307693,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": 0.7692307692307693,
+            "end_to_end_success_rate": 0.7692307692307693,
+            "mean_optimality": 0.9038600288600289,
+            "counts": {
+              "success": [
+                30,
+                39
+              ],
+              "feasible": [
+                30,
+                39
+              ],
+              "repair_success": [
+                30,
+                39
+              ],
+              "optimality_scored": 30,
+              "verification_scored": 0
+            }
+          },
+          "success": {
+            "examples": 123,
+            "success_rate": 1.0,
+            "feasibility": 1.0,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": null,
+            "end_to_end_success_rate": 1.0,
+            "mean_optimality": 0.9872241579558653,
+            "counts": {
+              "success": [
+                123,
+                123
+              ],
+              "feasible": [
+                123,
+                123
+              ],
+              "repair_success": [
+                0,
+                0
+              ],
+              "optimality_scored": 123,
+              "verification_scored": 0
+            }
+          }
+        }
+      },
+      "no_feedback": {
+        "metrics": {
+          "examples": 162,
+          "success_rate": 0.7592592592592593,
+          "feasibility": 0.7592592592592593,
+          "verification_macro_f1": null,
+          "first_error_accuracy": null,
+          "repair_success_rate": 0.0,
+          "end_to_end_success_rate": 0.7592592592592593,
+          "mean_optimality": 0.9872241579558653,
+          "counts": {
+            "success": [
+              123,
+              162
+            ],
+            "feasible": [
+              123,
+              162
+            ],
+            "repair_success": [
+              0,
+              39
+            ],
+            "optimality_scored": 123,
+            "verification_scored": 0
+          }
+        },
+        "path_outcomes": {
+          "repair_attempts": 39,
+          "recovered_failures": 0,
+          "regressed_successes": 0
+        },
+        "error_reason_accuracy": null,
+        "error_reason_counts": [
+          0,
+          0
+        ],
+        "candidate_reason_counts": {
+          "success": 123,
+          "obstacle_collision": 39
+        },
+        "metrics_by_candidate_reason": {
+          "obstacle_collision": {
+            "examples": 39,
+            "success_rate": 0.0,
+            "feasibility": 0.0,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": 0.0,
+            "end_to_end_success_rate": 0.0,
+            "mean_optimality": null,
+            "counts": {
+              "success": [
+                0,
+                39
+              ],
+              "feasible": [
+                0,
+                39
+              ],
+              "repair_success": [
+                0,
+                39
+              ],
+              "optimality_scored": 0,
+              "verification_scored": 0
+            }
+          },
+          "success": {
+            "examples": 123,
+            "success_rate": 1.0,
+            "feasibility": 1.0,
+            "verification_macro_f1": null,
+            "first_error_accuracy": null,
+            "repair_success_rate": null,
+            "end_to_end_success_rate": 1.0,
+            "mean_optimality": 0.9872241579558653,
+            "counts": {
+              "success": [
+                123,
+                123
+              ],
+              "feasible": [
+                123,
+                123
+              ],
+              "repair_success": [
+                0,
+                0
+              ],
+              "optimality_scored": 123,
+              "verification_scored": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "text_verifier_v9": {
+    "base_checkpoint": "/data/liqingyang/hf_cache_project6/hub/models--google--flan-t5-base/snapshots/7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "base_flan_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+    "movement_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+    "movement_head_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+    "coordinate_threshold": -0.2637810707092285
+  }
+}

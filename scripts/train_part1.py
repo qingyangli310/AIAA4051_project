@@ -301,11 +301,11 @@ def main() -> int:
     tokenizer.save_pretrained(str(checkpoint_dir))
     history = trainer.state.log_history
     completed_steps = trainer.state.global_step
-    del trainer, model
+    del trainer, model, collator, preview_batch
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
-    reloaded = AutoModelForSeq2SeqLM.from_pretrained(str(checkpoint_dir))
+    reloaded = AutoModelForSeq2SeqLM.from_pretrained(str(checkpoint_dir), dtype=load_dtype)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     reloaded.to(device).eval()
     raw_outputs = []

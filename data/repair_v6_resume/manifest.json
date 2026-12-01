@@ -1,0 +1,18 @@
+{
+  "protocol": "resume_trace_v1",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "rows": 500,
+      "terminal_without_model": 0,
+      "source_sha256": "62d9258f535c533a317bece798b31c7cd3e5d5d3dec916ed59850267eefa5f9c",
+      "sha256": "2969b9e6d82aad8857f021b702e09d62852689cdc612c6114cd703f0f2914415"
+    },
+    "dev": {
+      "rows": 49,
+      "terminal_without_model": 1,
+      "source_sha256": "82c53078a95b94780d635353e3079ca9acc8a87ea2024425cec2c18f1e4edd31",
+      "sha256": "9678792b8e71f12d1de0fd80dcda259439d0cbddc96423dc949d91cf58fbafc9"
+    }
+  }
+}

@@ -71,6 +71,14 @@ class TransformersTextGenerator:
             )[0]
         return self._tokenizer.decode(token_ids, skip_special_tokens=True)
 
+    def repair_candidates(self, prompt: str, max_new_tokens: int) -> list[str]:
+        batch = self._tokenizer(prompt, return_tensors="pt", truncation=False).to(self.device)
+        beams = getattr(self, "repair_num_beams", 1)
+        with self._torch.inference_mode():
+            ids = self._model.generate(**batch, max_new_tokens=max_new_tokens,
+                do_sample=False, num_beams=beams, num_return_sequences=beams)
+        return self._tokenizer.batch_decode(ids, skip_special_tokens=True)
+
 
 def _parse_path(raw_output: str, grid: dict[str, Any], output_format: str) -> dict[str, Any]:
     if output_format == "plan":
@@ -151,7 +159,7 @@ class Seq2SeqRepairerAdapter:
     ) -> None:
         self.infer_text = infer_text
         self.output_format = output_format
-        if prompt_protocol not in {"standard", "feedback_localized_v1", "suffix_v1"}:
+        if prompt_protocol not in {"standard", "feedback_localized_v1", "suffix_v1", "resume_trace_v1"}:
             raise ValueError(f"unsupported Repair prompt protocol: {prompt_protocol!r}")
         self.prompt_protocol = prompt_protocol
         self.max_new_tokens = max_new_tokens
@@ -166,6 +174,22 @@ class Seq2SeqRepairerAdapter:
         verifier_feedback: dict[str, Any] | None,
     ) -> dict[str, Any]:
         del environment_id
+        if self.prompt_protocol == "resume_trace_v1":
+            from src.repair.resume import repair_resume
+            if feedback_source == "no_feedback" or self.output_format != "trace_only":
+                raise ValueError("resume_trace_v1 requires feedback and trace_only output")
+            try:
+                result = repair_resume(self.infer_text, grid, candidate_plan,
+                                       verifier_feedback, self.max_new_tokens)
+            except ValueError as exc:
+                result = {"raw_output": "", "repaired_plan": [], "parse_success": False,
+                          "repair_error": str(exc), "routing_status": "invalid_resume_state"}
+            return {
+                **result,
+                "output_format": self.output_format,
+                "prompt_protocol": self.prompt_protocol,
+                "checkpoint": self.checkpoint_id,
+            }
         if self.prompt_protocol == "suffix_v1":
             if self.output_format != "suffix_v1":
                 raise ValueError("suffix_v1 prompt requires suffix_v1 output")

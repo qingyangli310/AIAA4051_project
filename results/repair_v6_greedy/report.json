@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "self_feedback": {
+      "examples": 100,
+      "success": 82,
+      "recovered": 16,
+      "regressed": 0,
+      "repair_attempts": 39,
+      "errors": 0
+    },
+    "executor_feedback": {
+      "examples": 100,
+      "success": 83,
+      "recovered": 17,
+      "regressed": 0,
+      "repair_attempts": 34,
+      "errors": 0
+    }
+  },
+  "checkpoint": "results/repair_v6_resume/checkpoint-final",
+  "archive_sha256": "56257ce4a3ceb97c19418ea48706f8a364cb5d3817e1c219a1aa76de5a24b310",
+  "upstream": "Frozen archived Generator v9 and TextVerifierV9 outputs; only Repair is inferred live",
+  "protocol": "resume_trace_v1",
+  "decoding": {
+    "num_beams": 1,
+    "avoid_known_error": false,
+    "do_sample": false
+  }
+}

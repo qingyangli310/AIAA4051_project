@@ -1,0 +1,130 @@
+{
+  "formal_part1_run": false,
+  "diagnostic_overfit_probe": false,
+  "experiment_label": "repair_v6_resume_dev_only",
+  "task": "repair",
+  "model_key": "flan-t5-base",
+  "model_name": "google/flan-t5-base",
+  "model_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+  "model_load_source": "/data/liqingyang/project6_verify_20261123/artifacts/generation_trace_v9/checkpoint-final",
+  "model_load_dtype": "bfloat16",
+  "base_model_weights_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+  "checkpoint": "results/repair_v6_resume/checkpoint-final",
+  "seed": 42,
+  "train_count": 500,
+  "dev_count": 49,
+  "epochs": 3,
+  "completed_steps": 375,
+  "learning_rate": 5e-05,
+  "batch_size": 1,
+  "gradient_accumulation": 4,
+  "gradient_checkpointing": true,
+  "optimizer": "adafactor",
+  "device": "cuda",
+  "bf16": true,
+  "train_seconds": 294.80950707755983,
+  "train_sha256": "2969b9e6d82aad8857f021b702e09d62852689cdc612c6114cd703f0f2914415",
+  "dev_sha256": "9678792b8e71f12d1de0fd80dcda259439d0cbddc96423dc949d91cf58fbafc9",
+  "train_lengths": {
+    "max_input_tokens": 273,
+    "max_target_tokens": 52
+  },
+  "dev_lengths": {
+    "max_input_tokens": 271,
+    "max_target_tokens": 43
+  },
+  "parameter_signature_before": {
+    "parameter": "shared.weight",
+    "sum": 439657.5,
+    "norm": 54374.03125
+  },
+  "parameter_signature_after": {
+    "parameter": "shared.weight",
+    "sum": 439657.5625,
+    "norm": 54433.40625
+  },
+  "train_metrics": {
+    "train_runtime": 294.5621,
+    "train_samples_per_second": 5.092,
+    "train_steps_per_second": 1.273,
+    "total_flos": 527727244981248.0,
+    "train_loss": 0.06502471905698379,
+    "epoch": 3.0
+  },
+  "dev_metrics": {
+    "eval_loss": 0.0527300089597702,
+    "eval_runtime": 1.6327,
+    "eval_samples_per_second": 30.011,
+    "eval_steps_per_second": 30.011,
+    "epoch": 3.0
+  },
+  "conditioning_probe": {
+    "matched_loss": 0.05282726179931921,
+    "mismatched_loss": 3.561605064236388,
+    "mismatched_minus_matched": 3.5087778024370686,
+    "matched_better_count": 49,
+    "examples": 49
+  },
+  "dev_scoring": {
+    "task": "repair",
+    "examples": 49,
+    "parse_rate": 1.0,
+    "exact_match_rate": 0.6326530612244898,
+    "unique_predictions": 48,
+    "most_common_predictions": [
+      [
+        "Trace: (5,2) left (5,1) up (4,1) right (4,2)",
+        2
+      ],
+      [
+        "Trace: (3,0) right (3,1) up (2,1) right (2,2) right (2,3) right (2,4)",
+        1
+      ],
+      [
+        "Trace: (3,0) down (4,0) down (5,0)",
+        1
+      ],
+      [
+        "Trace: (0,1) down (1,1) down (2,1)",
+        1
+      ],
+      [
+        "Trace: (4,1) down (5,1)",
+        1
+      ]
+    ],
+    "most_common_share": 0.04081632653061224,
+    "metrics": {
+      "examples": 49,
+      "success_rate": 0.7755102040816326,
+      "feasibility": 0.7755102040816326,
+      "verification_macro_f1": null,
+      "first_error_accuracy": null,
+      "repair_success_rate": 0.7755102040816326,
+      "end_to_end_success_rate": 0.7755102040816326,
+      "mean_optimality": 0.9078947368421051,
+      "counts": {
+        "success": [
+          38,
+          49
+        ],
+        "feasible": [
+          38,
+          49
+        ],
+        "repair_success": [
+          38,
+          49
+        ],
+        "optimality_scored": 38,
+        "verification_scored": 0
+      }
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "num_beams": 1,
+    "no_repeat_ngram_size": 0,
+    "early_stopping": false
+  }
+}

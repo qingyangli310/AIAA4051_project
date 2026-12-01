@@ -1,0 +1,126 @@
+# Repair v6 resume-state experiments
+
+Upstream is Generator v9 (weight SHA-256
+`bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9`)
+and **TextVerifierV9**, using v7 movement weights and the original Flan-T5
+coordinate matcher. This is a Dev-only successor; the formal v4 protocol is
+unchanged.
+
+`resume_trace_v1` sets the start to the state before the verifier's reported
+error, asks for a Generator-v9-format Trace from that state, and prepends the
+original prefix outside the model. Invalid model-selected resume states are
+reported rather than replaced with executor labels. A state already at the
+goal needs no model call. No search or executor-based candidate selection is
+performed during inference.
+
+Build the same v4 candidates with suffix-only supervision:
+
+```bash
+python scripts/build_repair_v6_resume_data.py --output data/repair_v6_resume
+```
+
+The training view contains 500 examples. Dev contains 49 model examples and
+one already-at-goal case handled deterministically. Together with the existing
+500-example independent no-feedback baseline, the Repair budget is 1,000.
+The construction retains the original Train/Dev environments and records
+source hashes. Scores on the 49 suffix tasks must not be confused with full
+Dev100 pipeline performance.
+
+Train from Generator v9, with a maximum of three additional Repair passes:
+
+```bash
+python scripts/train_part1.py --task repair --model flan-t5-base \
+  --model-path artifacts/generation_trace_v9/checkpoint-final \
+  --data-dir data/repair_v6_resume --output results/repair_v6_resume \
+  --epochs 3 --learning-rate 0.00005 --batch-size 1 \
+  --gradient-accumulation 4 --load-dtype bfloat16 \
+  --gradient-checkpointing --optimizer adafactor --not-formal \
+  --experiment-label repair_v6_resume_dev_only
+```
+
+Replay frozen upstream outputs while inferring Repair live:
+
+```bash
+python scripts/evaluate_repair_v6.py --checkpoint CHECKPOINT --output RESULT_DIR
+python scripts/evaluate_repair_v6.py --checkpoint CHECKPOINT --output BEAM_DIR \
+  --beams 4 --avoid-known-error
+```
+
+The second command ranks beam outputs by model score and prefers a first
+suffix action different from the reported collision/bounds action. It never
+uses executor success to select the candidate. All beam strings are retained.
+If no parseable candidate avoids the reported bad first action, the strict
+adapter records `constraint_exhausted` and returns a failed repair rather than
+emitting a known collision. This does not affect the measured correct-feedback
+Dev100 results: no self/executor branch exhausted its candidates.
+
+For live upstream inference, use the existing TextVerifierV9 runbook command
+with `--repair-prompt-protocol resume_trace_v1 --repair-output-format trace_only`.
+`--repair-num-beams 4` enables the same first-action preference. The v7
+checkpoint and original Flan snapshot are still required for live Verify.
+
+Formal Test has already been exposed. Do not choose v6 settings on it or
+describe these Dev experiments as a new blind Test.
+
+## CUDA results, 2026-12-01
+
+A6000 server, PyTorch 2.6.0+cu124, Transformers 4.57.6. Training took
+294.81 seconds. Starting weights matched the frozen Generator SHA above.
+Final bfloat16 weight SHA-256:
+`aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea`.
+
+| Repair | Self-feedback Dev100 | Executor-feedback Dev100 | Recovered collisions, self / executor |
+|---|---:|---:|---:|
+| Archived v4 | 75 | 78 | 11 / 12 |
+| Untrained resume Generator pilot | 67 | 67 | 1 / 1 |
+| v6 greedy | 82 | 83 | 16 / 17 |
+| v6 beam4, top score only | 89 | 89 | see archived beam candidates |
+| v6 beam4, first-action preference | 90 | 92 | 26 / 26 |
+
+Beam4 top-only is a replay of the top candidate from the same CUDA beam run.
+Production adapter selection was replayed against all archived beam results:
+zero selected-plan mismatches. Self-feedback beam4 regresses two originally
+successful candidates; executor feedback regresses zero. Remaining original
+failures are eight obstacle collisions in each beam4 condition.
+
+These are exploratory Dev results with archived upstream outputs, not a new
+live three-model run or held-out claim. No new Test evaluation was performed.
+The v7 movement weights are not present on this server, so archived
+TextVerifierV9 outputs are used exactly as frozen. Live pipeline support is
+implemented, but requires the original v7 checkpoint.
+
+Strict beam4 rerun with shuffled feedback: self 90/100, executor 92/100,
+shuffled 77/100. Feedback content changes on 32/34 failed candidates. Eight
+shuffled diagnoses imply invalid resume coordinates and are rejected by the
+input guard; these remain in the denominator as failures, with explicit error
+records. Among the 24 changed-feedback candidates with admissible resume
+states, correct feedback succeeds on 20/24 and shuffled on 10/24. This subset
+is diagnostic and selected by shuffled-state admissibility, not an independent
+randomized test. The top-line gap mixes diagnostic routing and neural outputs.
+Final regression: 127 passed, 1 skipped.
+
+The trained checkpoint reuses the fixed v4 collision-heavy candidates (390/500
+collisions). It does not include the proposed 37 natural Generator Train
+failures; adding those requires a new data hash and separate training run.
+
+## Live frozen evaluation
+
+The supplied `checkpoint-best.zip` matches both archived v7 weight hashes.
+It is installed at `artifacts/verifier_v7/checkpoint-best` on the CUDA host.
+`configs/pipeline_v6_posthoc_locked.json` pins the Generator, movement encoder,
+movement head, original coordinate matcher, Repair and decoding. The runner
+verifies these hashes before consuming Test; `--posthoc-test` labels the result
+as exposed-Test reevaluation and leaves the original formal v4 record intact.
+
+```bash
+python scripts/run_v6_locked_evaluation.py --stage smoke
+python scripts/run_v6_locked_evaluation.py --stage id
+python scripts/run_v6_locked_evaluation.py --stage ood
+python scripts/run_v6_locked_evaluation.py --stage generation
+```
+
+ID and OOD evaluate the frozen corrupted candidates, each with 162 rows. The
+generation stage evaluates actual Generator output on the 162 held-out grids,
+with live TextVerifierV9 and Repair v6. The independent no-feedback v4 model
+retains its own original prompt and output protocol. Dataset-mode direct
+success measures corrupted input candidates, not Generator accuracy.

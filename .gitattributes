@@ -3,3 +3,6 @@ artifacts/repair_flan_t5_base_high_quality_v1/checkpoint-final/model.safetensors
 artifacts/repair_flan_t5_base_high_quality_v2/checkpoint-final/model.safetensors filter=lfs diff=lfs merge=lfs -text
 artifacts/verification_trace_v1/checkpoint-final/model.safetensors filter=lfs diff=lfs merge=lfs -text
 *.jsonl text eol=lf
+artifacts/repair_v6_resume/checkpoint-final/model.safetensors filter=lfs diff=lfs merge=lfs -text
+artifacts/verifier_v7/checkpoint-best/model.safetensors filter=lfs diff=lfs merge=lfs -text
+artifacts/verifier_v7/checkpoint-best/step_head.safetensors filter=lfs diff=lfs merge=lfs -text

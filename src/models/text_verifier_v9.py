@@ -17,8 +17,11 @@ BASE_FLAN_SHA = "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc
 
 
 def digest(path: Path) -> str:
+    value = hashlib.sha256()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            value.update(chunk)
+    return value.hexdigest()
 
 
 TAGS = ('ok', 'obstacle_collision', 'out_of_bounds', 'invalid_action_token', 'goal_not_reached')
