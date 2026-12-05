@@ -4,6 +4,25 @@ The rows below distinguish the formal V4 model lineup from the later V6
 post-hoc run. They summarize repository records; they do not imply that the
 weights are available in this checkout.
 
+## Model and protocol lineage
+
+| Stage / role | Repository evidence | How to interpret it |
+|---|---|---|
+| Initial Part 1 baseline | [`configs/base.yaml`](../configs/base.yaml) pins `google-t5/t5-small` revision `df1b051c49625cf57a3d0d8d3863ed4d13564fe4` and `facebook/bart-base` revision `aadd2ab0ae0c8268c7c9693540e9904811f36177`. The reported CUDA run is [`part1_cuda_20261117.md`](../results/part1_cuda_20261117.md): seed 42, three epochs, greedy decoding, RTX A6000. | These are the historical T5-small/BART-base Generation baseline. They are not Flan-T5 checkpoints. The report records test outcomes T5 0/162 and BART 2/162, with BART selection based on Dev. Checkpoint file SHA-256 values are **UNVERIFIED** in the repository. |
+| Later final pipeline configuration | [`configs/final_pipeline_v4_locked.yaml`](../configs/final_pipeline_v4_locked.yaml) locks Flan-T5-base revision `7bcac572ce56db69c1ea7c8af255c5d7c9672fc2`; Generator 2,000, Verifier 1,000, Repair 1,000 Train examples (4,000 total), Dev 100/50/50 (200 total), seed 42, three epochs. | This is a later pipeline configuration, distinct from the original two-model baseline. It must not be described as a controlled T5-small/BART-base versus Flan-T5 comparison: model lineup, task coverage and training allocations differ. The repository contains the locked config and run records; a separate written approval artifact for changing the original baseline is **UNVERIFIED**. |
+| Generator v9 | Flan-T5-base, checkpoint SHA in Formal V4 table below; run source is [`generation_trace_v9`](../artifacts/generation_trace_v9/README.md). | This is a later Development-selected Generator. Its HPC training record (H100 80GB, PyTorch 2.9.1+cu128) is a training environment record and must not be carried over to the later CPU Verifier v9 inference. |
+| Verification Trace v1 | Flan-T5-base initialized from Generator v9; checkpoint, data and missing hardware fields are in Formal V4 table below. | Learned sequence-trace Verification model used in the earlier frozen V4 condition. Keep it distinct from the later Text Verifier v9 output. |
+| Text Verifier v9 | Text-format verifier rerun using the recorded v7 movement encoder/head and original Flan-T5 base; details are in [the V9 runbook](VERIFIER_TEXT_V9_RUNBOOK.md) and V6 table below. | The frozen V9 comparison is an inference-time verifier substitution with Repair v4 and candidates held fixed. The V9 evaluation report records CPU inference with PyTorch 2.6.0 and Transformers 4.57.6. This does not establish the hardware/software used to train its component checkpoints. |
+| Executor-feedback Repair v4 / Independent no-feedback Repair v4 | Separate checkpoint and data provenance in Formal V4 table below. | These are separately trained checkpoints and experimental conditions. “No-feedback” does not mean hiding a field from the feedback Repair checkpoint; it refers to the independently trained baseline. Neither condition is the V9-vs-Trace paired estimand. |
+| Resume Trace Repair v6 | Checkpoint and training provenance in V6 table below; detailed evaluation environment in [`REPAIR_V6_RUNBOOK.md`](REPAIR_V6_RUNBOOK.md). | V6 is a later post-hoc model line. Its A6000 report refers to inference only and does not establish its training GPU. It is not pooled with formal V4. |
+
+The v4 configuration is the repository's later locked end-to-end pipeline
+protocol; the initial Part 1 baseline is a historical, separate comparison.
+The surviving documentation does not prove that every protocol transition
+was formally approved by the project owner. This provenance note records the
+configuration difference without changing either the frozen data or the
+protocol files.
+
 ## Formal V4 lineup
 
 | Role | Checkpoint identity | Training configuration and data | Hardware / availability |
@@ -27,8 +46,9 @@ weights are available in this checkout.
 The read-only [`scripts/audit_checkpoint_lfs.py`](../scripts/audit_checkpoint_lfs.py)
 checks the expected SHA against
 the pointer OID and looks for the object in the Git LFS object cache. At this
-audit, the Generator v9, Verifier v7 encoder/head, and Repair v6 pointers match
-the locked OIDs, but their object files are absent; `git lfs` is not installed.
+2026-12-05 audit, 0 of 7 inspected checkpoint artifacts is runtime-ready. The
+Generator v9, Verifier v7 encoder/head, Repair v6, and Trace v1 pointers match
+their locked OIDs, but their object files are absent; `git lfs` is not installed.
 The Flan-T5 base model and the independent no-feedback v4 Repair checkpoint
 are also absent. Therefore no local V6 model replay or weight-content SHA
 verification was performed. The formal V4 result records remain archived and
