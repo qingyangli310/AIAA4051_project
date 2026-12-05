@@ -8,17 +8,32 @@ training or decoding changes were selected on the resulting Test scores.
 These are **post-hoc evaluations of previously exposed frozen Test data**,
 not fresh blind tests. The formal v4 results remain unchanged.
 
-| Input population | Direct | Self-feedback | Executor-feedback | Independent no-feedback v4 |
+| Input population | Direct | Self-feedback (v6 Resume) | Executor-feedback (v6 Resume) | Independent no-feedback v6 |
 |---|---:|---:|---:|---:|
-| Frozen ID single-error candidates | 0/162 | 139/162 (85.8%) | 148/162 (91.4%) | 98/162 (60.5%) |
-| Frozen OOD double-error candidates | 0/162 | 146/162 (90.1%) | 152/162 (93.8%) | 84/162 (51.9%) |
-| Generator v9 on held-out grids | 123/162 (75.9%) | 147/162 (90.7%) | 153/162 (94.4%) | 123/162 (75.9%) |
+| Frozen ID single-error candidates | 0/162 | 139/162 (85.8%) | 148/162 (91.4%) | 122/162 (75.3%) |
+| Frozen OOD double-error candidates | 0/162 | 146/162 (90.1%) | 152/162 (93.8%) | 122/162 (75.3%) |
 
 ID/OOD rows contain deliberately corrupted candidates. Their Direct zero
-scores are input-candidate scores, not Generator accuracy. The last row is
-the actual generate-verify-repair experiment and must be reported separately.
+scores measure the unmodified input candidates.
 ID and OOD share held-out environments and are paired, not independent sets
 of grids.
+
+The independent v6 no-feedback checkpoint was initialized from Generator v9,
+trained for three epochs on 500 no-feedback examples, and evaluated with four
+beams. It rewrites the complete path without an error diagnosis. It scored
+78/100 (78%) on the archived Dev100 Generator candidates. On the frozen
+candidates, the v6 Resume Executor-feedback system solved 26 more ID cases
+and 30 more OOD cases. The comparison includes both checkpoint and repair
+procedure differences. The new checkpoint and input hashes are recorded in
+[the independent baseline report](repair_v6_independent_no_feedback_report.json).
+The original per-run archives below retain their historical v4 baseline.
+
+The original live generate-verify-repair run on held-out grids remains a
+separate evaluation:
+
+| Input population | Direct | Self-feedback (v6 Resume) | Executor-feedback (v6 Resume) | Archived independent no-feedback v4 |
+|---|---:|---:|---:|---:|
+| Generator v9 on held-out grids | 123/162 (75.9%) | 147/162 (90.7%) | 153/162 (94.4%) | 123/162 (75.9%) |
 
 | Metric | ID Self | ID Executor | OOD Self | OOD Executor |
 |---|---:|---:|---:|---:|

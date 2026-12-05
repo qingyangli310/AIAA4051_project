@@ -1,0 +1,36 @@
+{
+  "dev100": {
+    "condition": "independent_v6_no_feedback",
+    "examples": 100,
+    "success": 78,
+    "recovered": 12,
+    "repair_attempts": 34,
+    "archive_sha256": "56257ce4a3ceb97c19418ea48706f8a364cb5d3817e1c219a1aa76de5a24b310",
+    "checkpoint_sha256": "fb2467ad8b3a6a41ddea0c9845e5cad4951421be6f43962b7dc79f15f99c5d48",
+    "repair_num_beams": 4
+  },
+  "frozen_id": {
+    "condition": "independent_v6_no_feedback",
+    "split": "id_single_error",
+    "posthoc_exposed_test": true,
+    "data_sha256": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+    "checkpoint_sha256": "fb2467ad8b3a6a41ddea0c9845e5cad4951421be6f43962b7dc79f15f99c5d48",
+    "repair_num_beams": 4,
+    "examples": 162,
+    "direct_success": 0,
+    "success": 122,
+    "repair_attempts": 162
+  },
+  "frozen_ood": {
+    "condition": "independent_v6_no_feedback",
+    "split": "ood_double_error",
+    "posthoc_exposed_test": true,
+    "data_sha256": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d",
+    "checkpoint_sha256": "fb2467ad8b3a6a41ddea0c9845e5cad4951421be6f43962b7dc79f15f99c5d48",
+    "repair_num_beams": 4,
+    "examples": 162,
+    "direct_success": 0,
+    "success": 122,
+    "repair_attempts": 162
+  }
+}
