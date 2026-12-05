@@ -1,0 +1,50 @@
+# Model, checkpoint, data, and hardware provenance
+
+The rows below distinguish the formal V4 model lineup from the later V6
+post-hoc run. They summarize repository records; they do not imply that the
+weights are available in this checkout.
+
+## Formal V4 lineup
+
+| Role | Checkpoint identity | Training configuration and data | Hardware / availability |
+|---|---|---|---|
+| Generator v9 | Flan-T5-base, revision `7bcac572ce56db69c1ea7c8af255c5d7c9672fc2`; SHA-256 `bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9` | Train 2,000 / Dev 100; seed 42; 3 epochs; AdamW, lr `3e-4`, batch 8, bf16. Transformed input SHA: Train `8b2758f62818575c524031dca6754e2300eb1accaf71abbffddf5e0dbd014e9a`, Dev `3d143c9e07f1d680f7ae343c174f43dbaee4de1cb88670b5a5b7fd62fb047d82`. | NVIDIA H100 80GB HBM3, PyTorch 2.9.1+cu128, Transformers 4.57.6. Model file is a matching LFS pointer; actual weight object is absent locally. |
+| Verification trace v1 | Flan-T5-base, revision `7bcac572ce56db69c1ea7c8af255c5d7c9672fc2`; SHA-256 `c125484941f4744540cfd250ade8ca1d921f0efb8d6a88fa22a03cc083a474f1` | Train 1,000 / Dev 50; seed 42; 3 epochs; AdamW, lr `2e-4`, batch 1, accumulation 4, bf16, gradient checkpointing. Data SHA: Train `8637b26069579c5946b21762edc76f64648a1703ec78a8df0065efef4fe46997`, Dev `29411101876b3a257e3456aff393d14011bd6473132e2a70b2aa4dff0bbf2ecc`. Initialized from Generator v9. | Run report says CUDA but does not identify GPU model or PyTorch build. Matching LFS pointer is present; actual object is absent locally. |
+| Executor-feedback Repair v4 | Flan-T5-base; SHA-256 `827e8233061be5fb087431fcf2b90642244710be3f0b96a3ad65f4339a8557c3` | 500 feedback Train views / 50 unique Dev candidates; seed 42; 3 epochs. Training data SHA `62d9258f535c533a317bece798b31c7cd3e5d5d3dec916ed59850267eefa5f9c`; Dev SHA `82c53078a95b94780d635353e3079ca9acc8a87ea2024425cec2c18f1e4edd31`. The repository records the full model hyperparameters incompletely. | Historical README says CUDA host, but GPU model, software build, and a local weight object are unavailable. Do not infer these from later inference runs. |
+| Independent no-feedback Repair v4 | Flan-T5-base; SHA-256 `fc43ee9d18fb9e63c7874c1f7dbb29f7a2ae2b8a7bff7816af4c015954f48d46` | 500 Train / 50 Dev; seed 42; 3 epochs; AdamW, lr `2e-4`, batch 4, bf16. Train SHA `2ef31acef6407779ab9a0348ab1816007ea5acca6bb771a1cd2dce6ebd39ac03`; Dev SHA `c5b6d1f0496a06ae700e3ff3f98fcd063d6aef7e3b6e3dfa1728f46b429bdd9e`. | Run report says CUDA but does not identify GPU model or PyTorch build. Checkpoint files are external and not present locally. |
+
+## V6 post-hoc lineup
+
+| Role | Checkpoint identity | Training configuration and data | Hardware / availability |
+|---|---|---|---|
+| Generator v9 | Same checkpoint and SHA as the V4 row above. | Same 2,000/100 training and Dev records. | Matching LFS pointer only in this checkout. |
+| TextVerifierV9 / movement v7 | Encoder SHA-256 `70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2`; movement head SHA-256 `73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35`; base Flan-T5 SHA-256 `1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8`. | Train 1,000 / Dev 50; seed 42; 3 epochs; AdamW, lr `2e-4`, batch 4, inverse-square-root label weights, pair loss weight 0.5; selected epoch 2. Train SHA `5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd`; Dev SHA `24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e`. Initialized from Generator v9. | NVIDIA H100 80GB HBM3, PyTorch 2.9.1+cu128, Transformers 4.57.6. Encoder and head are matching LFS pointers only; base model is external and absent locally. |
+| Resume Trace Repair v6 | Flan-T5-base; SHA-256 `aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea`; initialized from Generator v9 SHA `bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9`. | Train 500 / 49 model-evaluated Dev rows (one additional Dev row is terminal and uses no model call); seed 42; 3 epochs; Adafactor, lr `5e-5`, batch 1, accumulation 4, bf16, gradient checkpointing. Train SHA `2969b9e6d82aad8857f021b702e09d62852689cdc612c6114cd703f0f2914415`; Dev SHA `9678792b8e71f12d1de0fd80dcda259439d0cbddc96423dc949d91cf58fbafc9`. | Report records CUDA but not the training GPU model or framework versions. The V6 evaluation report names an A6000 server for inference; that does not establish training hardware. Model file is a matching LFS pointer only. |
+| Independent no-feedback Repair v4 | Same v4 baseline SHA and training data as above. | Separate baseline preserves its original no-feedback prompt. | External checkpoint absent locally. |
+
+## Verification state in this checkout
+
+The read-only [`scripts/audit_checkpoint_lfs.py`](../scripts/audit_checkpoint_lfs.py)
+checks the expected SHA against
+the pointer OID and looks for the object in the Git LFS object cache. At this
+audit, the Generator v9, Verifier v7 encoder/head, and Repair v6 pointers match
+the locked OIDs, but their object files are absent; `git lfs` is not installed.
+The Flan-T5 base model and the independent no-feedback v4 Repair checkpoint
+are also absent. Therefore no local V6 model replay or weight-content SHA
+verification was performed. The formal V4 result records remain archived and
+were audited from their per-example output files; they were not regenerated.
+Machine-readable findings are saved in
+[`checkpoint_lfs_audit_20261205.json`](../results/checkpoint_lfs_audit_20261205.json).
+
+## Requests for owners before final publication
+
+- **Member B:** confirm the V4 Verification checkpoint's original GPU model and
+  PyTorch/Transformers versions, if available in the job log. Confirm that the
+  `c125...` checkpoint pointer is the exact weight used by both V4 result runs.
+- **Member C:** provide the V4 feedback Repair training hyperparameters and
+  hardware/software record; provide the V6 Repair training GPU model and
+  PyTorch/Transformers versions; and confirm the provenance/location of the
+  V4 and V6 no-feedback baseline checkpoint objects.
+
+Until these details are supplied, the missing fields remain explicitly
+unverified and should not be filled from later runs.

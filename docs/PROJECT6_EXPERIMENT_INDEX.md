@@ -14,8 +14,9 @@
 | 三模型 Dev 联调 | Flan-T5-base Repair v4 | [完整结果](../results/full_pipeline_dev_flan_v4_executor_feedback/README.md)。与 v3 相同 Dev100 输入和 Generator/Verifier：Direct 66%，no-feedback 70%，self-feedback 66%，executor-feedback 78%，shuffled-feedback 71%；100/100 完成、0 异常。当前仅训练 executor-feedback v4 checkpoint；no-feedback 分支使用该模型隐藏反馈，独立 baseline 待训练。 |
 | 三模型 Dev 联调 | Repair v4 matched baseline | [配对结果](../results/full_pipeline_dev_flan_v4_matched_baseline/README.md)。独立 no-feedback checkpoint 已按相同 500 样本、3 epochs 训练；同批 Dev100：Direct 66%，no-feedback 68%，self-feedback 66%，executor-feedback 78%，shuffled-feedback 71%；100/100 完成、0 异常。此结果取代上行的 70% 作为独立模型对照。 |
 | Verifier Dev 消融 | Natural collision augmentation v2 | [结果](../results/full_pipeline_dev_flan_v4_natural_verifier/README.md)。用 Train Generator 的 37 个真实 collision 替换等量人工 collision，维持 1,000/50 预算和类别比例；Self-feedback Dev100 仍为 66%，Verifier Macro-F1 为 0.391。未采纳该 checkpoint。 |
-| 锁定正式 Test | Repair v4 ID/OOD | [ID](../results/final_pipeline_v4_id/README.md) 与 [OOD](../results/final_pipeline_v4_ood/README.md)。冻结 dataset candidate 模式各 162 条、0 异常。ID：独立 no-feedback 98/162，executor-feedback 89/162；OOD：独立 no-feedback 84/162，executor-feedback 56/162。正式 Test 不支持 Dev 上的 feedback 优势；OOD shuffled feedback 实际内容 0/162 改变，不能作为有效对照。锁定配置见 [协议](../configs/final_pipeline_v4_locked.yaml)。 |
+| 锁定正式 Test | Repair v4 ID/OOD | [ID](../results/final_pipeline_v4_id/README.md) 与 [OOD](../results/final_pipeline_v4_ood/README.md)。冻结 Dataset Candidate 模式各 162 条、0 运行异常；ID：Direct Candidate 0、Self 48、Executor 89、no-feedback 98、shuffled 88；OOD：0、27、56、84、56。Direct 是冻结候选输入，不是 Direct Generation。逐样本审计和 McNemar 配对分析见 [`final_pipeline_v4_paired_analysis.json`](../results/final_pipeline_v4_paired_analysis.json) 和 [`FINAL_REPORT_MEMBER_A_SECTIONS.md`](../report/FINAL_REPORT_MEMBER_A_SECTIONS.md)。OOD shuffled feedback 0/162 改变，不能作为有效反馈内容对照。锁定配置见 [协议](../configs/final_pipeline_v4_locked.yaml)。 |
 | Repair 探索性 Dev 消融 | Feedback suffix v5 | [结果](../results/full_pipeline_dev_flan_v5_suffix/README.md)。只用 Train/Dev，500 feedback Train、50 探索性 Dev，3 epochs。Dev100 correct executor 69%、shuffled 66%、独立 no-feedback v4 68%；34 个自然失败的 suffix 全部可解析，但仅修好 3 个。未采纳 v5，未重跑已曝光的正式 Test。 |
+| 后续后验 Test | Generator v9 + TextVerifier v9 + Repair v6 | [完整报告](../results/REPAIR_V6_FULL_TEST.md)。2026-12-01 已完成的 `posthoc_exposed_test`；ID/OOD 各 162，不能替代 V4 formal。ID/OOD corrupted-candidate 条件 Direct 均为 0/162；同日另有真实 Generator held-out 运行 Direct 123/162、Executor-feedback 153/162。V6 后续结果与 V4 不合并，不称为新的盲测。 |
 | 补充 ID/OOD 诊断 | Repair v4/v5 | [结果与限制](../results/supplemental_id_ood_diagnostics/README.md)。新构造的配对 ID/OOD 各 162 条，三类最终错误原因各 54 条；所有运行 0 异常。v4 correct feedback：ID 80/162、OOD 57/162，高于 shuffled 的 69/162、51/162，但低于独立 no-feedback 的 87/162、76/162。v5 suffix 仅 17/162、10/162，未采纳。该集使用已曝光环境，只能作为补充诊断，不能替代正式盲测。 |
 | 文本 Verifier Dev 联调 | Generator v9 + Verifier v9 | [实时 Dev100 结果](../results/generator_v9_verifier_text_v9_dev100/README.md)与[复现说明](VERIFIER_TEXT_V9_RUNBOOK.md)。34/34 撞墙被拦下，32/34 精确定位，61/66 合法路径正确放行。覆盖生成与验证。 |
 | 三模型 Dev 联调 | Generator v9 + Verifier v9 + Repair v4 | [HPC 实测](../results/full_pipeline_dev_text_verifier_v9_repair_v4/README.md)。Direct 66%、self-feedback 75%、executor-feedback 78%。模型反馈修好 11 条、修坏 2 条，净增 9 条。100/100 完成、0 异常。 |
@@ -25,7 +26,9 @@
 
 v9 权重需要 Git LFS，下载后按归档 README 校验 SHA-256。项目分支保留已发布的配对测试条件。完整 protected processed Held-out 和官方原始 PPNL 需要在授权位置访问。
 
-正式三组反馈对照仍需使用统一候选和配对样本运行，并记录模型 revision、数据哈希、配置、解析状态以及逐样本结果。no-feedback Repair 和 Direct Generation 是两个实验条件，报告时分别命名。v9 的 2,000 条 Generation 数据与原 Part 1 的 1,000 条配置属于不同实验，不能与原 Verification/Repair 预算直接相加。
+正式 V4 的逐样本 ID/OOD 对照和三组配对统计已归档。V4 Direct 是 Direct Candidate；真正的 Direct Generation 结果来自独立 Generator 运行，并且 V6 held-out 结果属于后验评估。报告中必须保留这些不同的输入与 Test 状态。no-feedback Repair 与 Direct Generation 仍是不同实验条件。v9 的 2,000 条 Generation 数据与早期 Part 1 的 1,000 条配置属于不同实验，不能相加成同一训练预算。
+
+当前代码和报告审计入口：[`audit_final_pipeline_results.py`](../scripts/audit_final_pipeline_results.py)、[`analyze_final_pipeline_pairs.py`](../scripts/analyze_final_pipeline_pairs.py)、[`MODEL_PROVENANCE.md`](MODEL_PROVENANCE.md)。
 
 ## Flan-T5 Repair and held-out status
 

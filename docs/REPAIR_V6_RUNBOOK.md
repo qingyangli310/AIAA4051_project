@@ -105,19 +105,42 @@ failures; adding those requires a new data hash and separate training run.
 
 ## Live frozen evaluation
 
-The supplied `checkpoint-best.zip` matches both archived v7 weight hashes.
-It is installed at `artifacts/verifier_v7/checkpoint-best` on the CUDA host.
-`configs/pipeline_v6_posthoc_locked.json` pins the Generator, movement encoder,
-movement head, original coordinate matcher, Repair and decoding. The runner
-verifies these hashes before consuming Test; `--posthoc-test` labels the result
-as exposed-Test reevaluation and leaves the original formal v4 record intact.
+The archived V6 run was completed on 2026-12-01 and is marked
+`posthoc_exposed_test`; it does not replace the formal V4 result. The portable
+runner resolves repository-relative defaults and accepts machine-specific
+path overrides. It verifies each data and weight SHA-256 before starting and
+refuses Git LFS pointer files. It never downloads weights or changes the
+locked model/checkpoint identities, input hashes, decoding, or exposure label.
+
+In this checkout, the Generator v9, Verifier v7 encoder/head, and Repair v6
+files are matching LFS pointers only. The base Flan-T5 and no-feedback v4
+checkpoints are also absent, and there is no Git LFS object cache. Therefore a
+new live model run is unavailable here. The archived records and hashes can be
+audited without inference. The default output paths already exist, and the
+runner refuses to overwrite them.
 
 ```bash
-python scripts/run_v6_locked_evaluation.py --stage smoke
-python scripts/run_v6_locked_evaluation.py --stage id
-python scripts/run_v6_locked_evaluation.py --stage ood
-python scripts/run_v6_locked_evaluation.py --stage generation
+python scripts/run_v6_locked_evaluation.py --help
+python scripts/audit_checkpoint_lfs.py
 ```
+
+If a future team member is explicitly authorized to replay V6, provide actual
+materialized checkpoints at the pinned hashes and a new output directory. For
+example, the following starts a **post-hoc** ID replay, not a blind Test:
+
+```bash
+python scripts/run_v6_locked_evaluation.py --stage id \
+  --generator-checkpoint /path/to/generator-v9 \
+  --verifier-checkpoint /path/to/verifier-v7 \
+  --verifier-base-checkpoint /path/to/flan-t5-base \
+  --repair-checkpoint /path/to/repair-v6 \
+  --no-feedback-repair-checkpoint /path/to/repair-v4-no-feedback \
+  --output-root /path/to/new-results
+```
+
+Every override is checked against `configs/pipeline_v6_posthoc_locked.json`;
+changing the path does not permit changing the file hash. ID/OOD replay uses
+`--posthoc-test` internally and keeps that status in its output report.
 
 ID and OOD evaluate the frozen corrupted candidates, each with 162 rows. The
 generation stage evaluates actual Generator output on the 162 held-out grids,

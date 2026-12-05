@@ -1,0 +1,154 @@
+{
+  "audit": {
+    "environment_isolation": {
+      "dev_environments": 82,
+      "heldout_environments": 163,
+      "id_ood_environment_sets_equal": true,
+      "test_disjoint_from_train_dev": true,
+      "train_environments": 572
+    },
+    "id": {
+      "direct_condition": "frozen dataset candidate; not Direct Generation",
+      "environment_ids": 162,
+      "input_sha256": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+      "parse_failures": {
+        "executor_feedback.repair": 22,
+        "no_feedback.repair": 8,
+        "self_feedback.repair": 15,
+        "self_feedback.verification": 3,
+        "shuffled_executor_feedback.repair": 25
+      },
+      "rows": 162,
+      "run_errors": 0,
+      "shuffle_changed": 125,
+      "supplemental_diagnostics_included": false,
+      "unique_base_sample_ids": 162,
+      "unique_sample_ids": 162
+    },
+    "ood": {
+      "direct_condition": "frozen dataset candidate; not Direct Generation",
+      "environment_ids": 162,
+      "input_sha256": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d",
+      "parse_failures": {
+        "executor_feedback.repair": 68,
+        "no_feedback.repair": 21,
+        "self_feedback.repair": 28,
+        "self_feedback.verification": 7,
+        "shuffled_executor_feedback.repair": 68
+      },
+      "rows": 162,
+      "run_errors": 0,
+      "shuffle_changed": 0,
+      "supplemental_diagnostics_included": false,
+      "unique_base_sample_ids": 162,
+      "unique_sample_ids": 162
+    }
+  },
+  "direct_condition_scope": "V4 Direct is a frozen Dataset Candidate baseline, not Direct Generation.",
+  "formal_conditions": [
+    "ID single-error",
+    "OOD double-error"
+  ],
+  "interpretation_limits": [
+    "Each condition pair is matched within base_sample_id; McNemar assumes independent pairs.",
+    "P-values are unadjusted across the three comparisons per split.",
+    "Zero discordant outcomes make the exact test uninformative; p is null.",
+    "OOD shuffled Executor feedback changed content on 0/162 rows, so it is not a feedback-content contrast."
+  ],
+  "method": "paired exact two-sided McNemar test on per-sample success booleans",
+  "source": "results/final_pipeline_v4_{id,ood}/records.jsonl",
+  "splits": {
+    "id": {
+      "comparisons": {
+        "executor_feedback vs shuffled_executor_feedback": {
+          "a_success_b_failure": 17,
+          "a_success_rate": 0.5493827160493827,
+          "b_minus_a_success_rate": -0.006172839506172867,
+          "b_success_a_failure": 16,
+          "b_success_rate": 0.5432098765432098,
+          "both_fail": 57,
+          "both_success": 72,
+          "discordant_pairs": 33,
+          "mcnemar_applicable": true,
+          "mcnemar_exact_two_sided_p_unadjusted": 1.0,
+          "n_pairs": 162
+        },
+        "no_feedback vs executor_feedback": {
+          "a_success_b_failure": 29,
+          "a_success_rate": 0.6049382716049383,
+          "b_minus_a_success_rate": -0.05555555555555558,
+          "b_success_a_failure": 20,
+          "b_success_rate": 0.5493827160493827,
+          "both_fail": 44,
+          "both_success": 69,
+          "discordant_pairs": 49,
+          "mcnemar_applicable": true,
+          "mcnemar_exact_two_sided_p_unadjusted": 0.2528697301676033,
+          "n_pairs": 162
+        },
+        "no_feedback vs self_feedback": {
+          "a_success_b_failure": 59,
+          "a_success_rate": 0.6049382716049383,
+          "b_minus_a_success_rate": -0.308641975308642,
+          "b_success_a_failure": 9,
+          "b_success_rate": 0.2962962962962963,
+          "both_fail": 55,
+          "both_success": 39,
+          "discordant_pairs": 68,
+          "mcnemar_applicable": true,
+          "mcnemar_exact_two_sided_p_unadjusted": 3.914123197106857e-10,
+          "n_pairs": 162
+        }
+      },
+      "n_pairs": 162,
+      "shuffled_feedback_content_changed": 125,
+      "shuffled_feedback_content_unchanged": 37
+    },
+    "ood": {
+      "comparisons": {
+        "executor_feedback vs shuffled_executor_feedback": {
+          "a_success_b_failure": 0,
+          "a_success_rate": 0.345679012345679,
+          "b_minus_a_success_rate": 0.0,
+          "b_success_a_failure": 0,
+          "b_success_rate": 0.345679012345679,
+          "both_fail": 106,
+          "both_success": 56,
+          "discordant_pairs": 0,
+          "mcnemar_applicable": false,
+          "mcnemar_exact_two_sided_p_unadjusted": null,
+          "n_pairs": 162
+        },
+        "no_feedback vs executor_feedback": {
+          "a_success_b_failure": 43,
+          "a_success_rate": 0.5185185185185185,
+          "b_minus_a_success_rate": -0.1728395061728395,
+          "b_success_a_failure": 15,
+          "b_success_rate": 0.345679012345679,
+          "both_fail": 63,
+          "both_success": 41,
+          "discordant_pairs": 58,
+          "mcnemar_applicable": true,
+          "mcnemar_exact_two_sided_p_unadjusted": 0.0003069470155465659,
+          "n_pairs": 162
+        },
+        "no_feedback vs self_feedback": {
+          "a_success_b_failure": 65,
+          "a_success_rate": 0.5185185185185185,
+          "b_minus_a_success_rate": -0.35185185185185186,
+          "b_success_a_failure": 8,
+          "b_success_rate": 0.16666666666666666,
+          "both_fail": 70,
+          "both_success": 19,
+          "discordant_pairs": 73,
+          "mcnemar_applicable": true,
+          "mcnemar_exact_two_sided_p_unadjusted": 3.230981506909271e-12,
+          "n_pairs": 162
+        }
+      },
+      "n_pairs": 162,
+      "shuffled_feedback_content_changed": 0,
+      "shuffled_feedback_content_unchanged": 162
+    }
+  }
+}
