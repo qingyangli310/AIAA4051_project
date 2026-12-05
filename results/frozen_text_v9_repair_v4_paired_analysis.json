@@ -1,0 +1,155 @@
+{
+  "analysis_id": "frozen-text-verifier-v9-vs-trace-v1-repair-v4-seed42",
+  "estimand": "Self-feedback success difference with the Repair v4 checkpoint and candidate inputs held fixed; only the Verifier differs.",
+  "id_ood_pairing": {
+    "id_base_sample_ids": 162,
+    "ood_base_sample_ids": 162,
+    "paired_count": 162,
+    "sets_equal": true
+  },
+  "limitations": [
+    "Both frozen ID/OOD splits had already been evaluated; this is a post-hoc paired rerun, not a fresh blind test.",
+    "This contrast changes only the self-feedback verifier while holding Repair v4 fixed; it is not a whole-system causal estimate.",
+    "Executor-feedback Repair v4 and independent no-feedback Repair v4 are reported as separate archived context conditions and are not pooled into the verifier contrast.",
+    "The V9 inference run is recorded on CPU; earlier training runs were on HPC/CUDA where specified. Inference and training hardware records are not interchangeable.",
+    "Exact McNemar p-values are descriptive, unadjusted for the two split-wise comparisons."
+  ],
+  "mcnemar_applicability": "Matched binary success outcomes are paired by base_sample_id; each split has 162 unique pairs. The test assesses discordant-pair symmetry, assumes independent pairs, and is reported separately for ID and OOD without multiplicity adjustment.",
+  "pair_key": "base_sample_id",
+  "source_records": {
+    "trace_v1_id": "results/final_pipeline_v4_id/records.jsonl",
+    "trace_v1_ood": "results/final_pipeline_v4_ood/records.jsonl",
+    "verifier_v9_id": "results/frozen_text_v9_repair_v4/id/records.jsonl",
+    "verifier_v9_ood": "results/frozen_text_v9_repair_v4/ood/records.jsonl"
+  },
+  "splits": {
+    "id": {
+      "archived_context_conditions_not_part_of_this_verifier_comparison": {
+        "Executor-feedback Repair v4": {
+          "n": 162,
+          "success_rate": 0.5493827160493827,
+          "successes": 89
+        },
+        "Independent no-feedback Repair v4": {
+          "n": 162,
+          "success_rate": 0.6049382716049383,
+          "successes": 98
+        }
+      },
+      "candidate_grid_and_plan_equal_for_all_pairs": true,
+      "candidate_pairs": 162,
+      "candidate_sha256_equal_for_all_pairs": true,
+      "candidate_sha256_recomputed_for_all_pairs": true,
+      "matched_base_sample_ids": 162,
+      "matched_sample_ids": 162,
+      "split": "id",
+      "test_input_sha256": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+      "text_verifier_v9_vs_trace_v1_fixed_repair_v4": {
+        "both_fail": 73,
+        "both_success": 42,
+        "discordant_pairs": 47,
+        "executor_reexecuted_self_feedback_final_results": 324,
+        "mcnemar_applicable": true,
+        "mcnemar_exact_two_sided_p_unadjusted": 1.7716986633331544e-07,
+        "n_pairs": 162,
+        "parse_failures": {
+          "trace_v1": {
+            "repair_attempted": 88,
+            "repair_not_called": 74,
+            "repair_parse_failures": 15,
+            "verifier_attempted": 162,
+            "verifier_parse_failures": 3
+          },
+          "verifier_v9": {
+            "repair_attempted": 158,
+            "repair_not_called": 4,
+            "repair_parse_failures": 23,
+            "verifier_attempted": 162,
+            "verifier_parse_failures": 0
+          }
+        },
+        "trace_success_rate": 0.2962962962962963,
+        "trace_success_v9_failure": 6,
+        "v9_minus_trace_success_rate": 0.21604938271604945,
+        "v9_success_rate": 0.5123456790123457,
+        "v9_success_trace_failure": 41,
+        "verifier_output_changes": {
+          "first_error_step_changed": 96,
+          "parse_status_changed": 3,
+          "raw_output_changed": 162,
+          "reason_changed": 95,
+          "semantic_feedback_changed_parse_valid_step_reason": 97,
+          "valid_label_changed": 76
+        }
+      }
+    },
+    "ood": {
+      "archived_context_conditions_not_part_of_this_verifier_comparison": {
+        "Executor-feedback Repair v4": {
+          "n": 162,
+          "success_rate": 0.345679012345679,
+          "successes": 56
+        },
+        "Independent no-feedback Repair v4": {
+          "n": 162,
+          "success_rate": 0.5185185185185185,
+          "successes": 84
+        }
+      },
+      "candidate_grid_and_plan_equal_for_all_pairs": true,
+      "candidate_pairs": 162,
+      "candidate_sha256_equal_for_all_pairs": true,
+      "candidate_sha256_recomputed_for_all_pairs": true,
+      "matched_base_sample_ids": 162,
+      "matched_sample_ids": 162,
+      "split": "ood",
+      "test_input_sha256": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d",
+      "text_verifier_v9_vs_trace_v1_fixed_repair_v4": {
+        "both_fail": 103,
+        "both_success": 22,
+        "discordant_pairs": 37,
+        "executor_reexecuted_self_feedback_final_results": 324,
+        "mcnemar_applicable": true,
+        "mcnemar_exact_two_sided_p_unadjusted": 7.427530363202095e-06,
+        "n_pairs": 162,
+        "parse_failures": {
+          "trace_v1": {
+            "repair_attempted": 80,
+            "repair_not_called": 82,
+            "repair_parse_failures": 28,
+            "verifier_attempted": 162,
+            "verifier_parse_failures": 7
+          },
+          "verifier_v9": {
+            "repair_attempted": 161,
+            "repair_not_called": 1,
+            "repair_parse_failures": 68,
+            "verifier_attempted": 162,
+            "verifier_parse_failures": 0
+          }
+        },
+        "trace_success_rate": 0.16666666666666666,
+        "trace_success_v9_failure": 5,
+        "v9_minus_trace_success_rate": 0.16666666666666666,
+        "v9_success_rate": 0.3333333333333333,
+        "v9_success_trace_failure": 32,
+        "verifier_output_changes": {
+          "first_error_step_changed": 105,
+          "parse_status_changed": 7,
+          "raw_output_changed": 162,
+          "reason_changed": 102,
+          "semantic_feedback_changed_parse_valid_step_reason": 105,
+          "valid_label_changed": 83
+        }
+      }
+    }
+  },
+  "statistical_method": "Exact two-sided McNemar test on matched per-sample final success booleans; p-values are unadjusted.",
+  "verifier_v9_inference_runtime": {
+    "device": "CPU",
+    "does_not_describe_training_hardware": true,
+    "evidence": "results/frozen_text_v9_repair_v4/README.md",
+    "pytorch": "2.6.0",
+    "transformers": "4.57.6"
+  }
+}

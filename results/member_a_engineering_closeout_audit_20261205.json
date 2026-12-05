@@ -1,0 +1,367 @@
+{
+  "audit_id": "member-a-engineering-closeout-20261205",
+  "audit_scope": "read-only; frozen inputs, manifests, and existing experiment records were not modified",
+  "data_splits": {
+    "dev": {
+      "base_sample_id_provenance_verified": 2517,
+      "base_sample_id_unique": true,
+      "canonical_environment_ids_verified": 2517,
+      "environment_count": 82,
+      "nonoptimal_executor_verified": 2517,
+      "nonoptimal_unavailable_and_explicit": 0,
+      "official_plan_executor_verified": 2517,
+      "path": "data/processed/nov14/dev.jsonl",
+      "rows": 2517,
+      "sha256": "7c3f490b65e21b005fdde4b2d70c1d74dd1db655b065d505c5ce1be28db2f20f",
+      "shortest_bfs_and_executor_verified": 2517,
+      "source_file_index_unique": true,
+      "status": "passed"
+    },
+    "heldout_test": {
+      "manifest_environment_count": 163,
+      "manifest_rows": 4989,
+      "manifest_sha256": "2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89",
+      "path": "data/processed/nov14/heldout_test.jsonl",
+      "reason": "Full frozen Held-out JSONL is absent in this checkout; only the checked manifest and formal paired candidate inputs are available.",
+      "status": "UNVERIFIED_PROTECTED_PAYLOAD_UNAVAILABLE"
+    },
+    "train": {
+      "base_sample_id_provenance_verified": 17510,
+      "base_sample_id_unique": true,
+      "canonical_environment_ids_verified": 17510,
+      "environment_count": 572,
+      "nonoptimal_executor_verified": 17510,
+      "nonoptimal_unavailable_and_explicit": 0,
+      "official_plan_executor_verified": 17510,
+      "path": "data/processed/nov14/train.jsonl",
+      "rows": 17510,
+      "sha256": "765e66a975faffedc28893f23eb50dd5b7d1c68e4ee5f27ec08dcb3d842cdd4c",
+      "shortest_bfs_and_executor_verified": 17510,
+      "source_file_index_unique": true,
+      "status": "passed"
+    }
+  },
+  "derived_frozen_artifacts": {
+    "checked_count": 25,
+    "checks": {
+      "data/manifests/dev.json": {
+        "sha256": "626d2c07ae8de4e08e3be28d1194c73f72f1ad7b54eb42ca7aad5aaed2f2c12d",
+        "status": "passed"
+      },
+      "data/manifests/excluded_manifest.json": {
+        "sha256": "ebc37c75d5563cf612d2ffca3b807a70e227bcd1be5150a87b425613c2fbc799",
+        "status": "passed"
+      },
+      "data/manifests/heldout_test.json": {
+        "sha256": "3d681fe11745e10b9883c10d735951418a4c60d634f7c9259b9af6a3154cae63",
+        "status": "passed"
+      },
+      "data/manifests/id_single_error.jsonl": {
+        "sha256": "d034609408394693780a827cfe00fd00ee22d4ee027298cca3daceab31b89dfc",
+        "status": "passed"
+      },
+      "data/manifests/ood_double_error.jsonl": {
+        "sha256": "36d7aa62a7460a77a62419c84a15d1536fa39d48f5e9d26341aca3db66249dfc",
+        "status": "passed"
+      },
+      "data/manifests/train.json": {
+        "sha256": "01ddffcc595c686a4005e80fc3f96eec612c23c18d547a9570005026ac924dc6",
+        "status": "passed"
+      },
+      "data/processed/nov14/dev.jsonl": {
+        "sha256": "7c3f490b65e21b005fdde4b2d70c1d74dd1db655b065d505c5ce1be28db2f20f",
+        "status": "passed"
+      },
+      "data/processed/nov14/train.jsonl": {
+        "sha256": "765e66a975faffedc28893f23eb50dd5b7d1c68e4ee5f27ec08dcb3d842cdd4c",
+        "status": "passed"
+      },
+      "data/samples/legacy_a4_pilot/dev.jsonl": {
+        "sha256": "2db1f283b88dd496f7a84a946853222ac5c4392151d83d1c328934e442205ba9",
+        "status": "passed"
+      },
+      "data/samples/legacy_a4_pilot/id_test.jsonl": {
+        "sha256": "ed99168bd88d7bc457662349b321bec88ce11bb62285d5b2cb90feb3d36ad61e",
+        "status": "passed"
+      },
+      "data/samples/legacy_a4_pilot/manifest.json": {
+        "sha256": "46935a8ac787a3ba3c173dfb4a94fa5f82200dc72c94cc420f2d22a888c46129",
+        "status": "passed"
+      },
+      "data/samples/legacy_a4_pilot/ood_test.jsonl": {
+        "sha256": "306c43fb654f6044933e6516779336111a31c823e70af638ade2ead50eafb285",
+        "status": "passed"
+      },
+      "data/samples/legacy_a4_pilot/train.jsonl": {
+        "sha256": "f0c2f072e4ffc59cf01fb58e5fc1e66e3dcdc0875d9bbd4a9c5af32d0bf25df0",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/dev.jsonl": {
+        "sha256": "47dd572cb02c2049d43a28428cda07f320b18730a4f6e2faef7737bf0f3b5bc9",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/heldout_test.jsonl": {
+        "sha256": "a6e7d567906edd895d9f4fd25dacd9689a9567376ac7057b9f782f9d47a5b397",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/manifest.json": {
+        "sha256": "3bea452b4cebe08d8757174e138579449dd4226bf6bb4c3c52129ff31c793048",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/single_error_dev.jsonl": {
+        "sha256": "fc22855454b4c15b2dee4395a5391e98f6c663543805fa0bce3dca3bfd076571",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/single_error_train.jsonl": {
+        "sha256": "fa4533ec2c11dfbe35020d5ba9a59dd701690255b1c2e28c394acbc98d1bdda6",
+        "status": "passed"
+      },
+      "data/samples/nov14_pilot/train.jsonl": {
+        "sha256": "61e580a62f7c49d99623bcfb76e5214ee416f0b4da3f4130b89aed8b5f06e280",
+        "status": "passed"
+      },
+      "data/samples/nov15_paired/exceptions.jsonl": {
+        "sha256": "c449e8dd5365a0fcf2cf3aa7a377131696d810af2c1198ff36733abd26b6f004",
+        "status": "passed"
+      },
+      "data/samples/nov15_paired/id_single_error.jsonl": {
+        "sha256": "d034609408394693780a827cfe00fd00ee22d4ee027298cca3daceab31b89dfc",
+        "status": "passed"
+      },
+      "data/samples/nov15_paired/manifest.json": {
+        "sha256": "ef8beb2c24488412e9e6db0a1ebc5c83d6962f7b761dc85f3c5701079b998d46",
+        "status": "passed"
+      },
+      "data/samples/nov15_paired/ood_double_error.jsonl": {
+        "sha256": "36d7aa62a7460a77a62419c84a15d1536fa39d48f5e9d26341aca3db66249dfc",
+        "status": "passed"
+      },
+      "data/samples/nov15_paired/pair_manifest.jsonl": {
+        "sha256": "d0540bca8fff67d3e81a262ddbb056fcef91c26eddde4f7bc0bd1b8bbca3be89",
+        "status": "passed"
+      },
+      "data/samples/ppnl_integration_20261113.jsonl": {
+        "sha256": "6c8406c9c63f563fd22c139cd53c8f001abbbd0abd3791979e7c4189723172dc",
+        "status": "passed"
+      }
+    },
+    "heldout_payload_missing_is_reported_unverified": true,
+    "missing": [
+      "data/processed/nov14/heldout_test.jsonl"
+    ]
+  },
+  "excluded_manifest": {
+    "all_have_source_file_and_index": true,
+    "count": 511,
+    "source_commit": "5fd0376fc50ae9860bc986085165ebac5675fd44",
+    "source_file_index_pairs_unique": true,
+    "status": "passed"
+  },
+  "executor_protocol_audit": {
+    "c_adapter_matches": true,
+    "checks": {
+      "first_error_after_prefix": {
+        "executed_steps": 1,
+        "first_error_step": 1,
+        "reason": "invalid_action_token",
+        "success": false,
+        "valid": false
+      },
+      "goal_not_reached_empty": {
+        "executed_steps": 0,
+        "first_error_step": 0,
+        "reason": "goal_not_reached",
+        "success": false,
+        "valid": true
+      },
+      "invalid_action_token": {
+        "executed_steps": 0,
+        "first_error_step": 0,
+        "reason": "invalid_action_token",
+        "success": false,
+        "valid": false
+      },
+      "obstacle_collision": {
+        "executed_steps": 0,
+        "first_error_step": 0,
+        "reason": "obstacle_collision",
+        "success": false,
+        "valid": false
+      },
+      "out_of_bounds": {
+        "executed_steps": 0,
+        "first_error_step": 0,
+        "reason": "out_of_bounds",
+        "success": false,
+        "valid": false
+      },
+      "success": {
+        "executed_steps": 2,
+        "first_error_step": null,
+        "reason": null,
+        "success": true,
+        "valid": true
+      }
+    },
+    "coordinate_order": "[row, col]",
+    "error_step_indexing": "0-based",
+    "goal_not_reached": {
+      "step": "len(plan)",
+      "success": false,
+      "valid": true
+    },
+    "normalization_per_protocol": {
+      "invalid_tokens_rejected_without_substitution": true,
+      "lowercase_action_tokens": true,
+      "strip_outer_whitespace": true
+    },
+    "status": "passed"
+  },
+  "formal_id_ood": {
+    "candidate_executor_checks": 324,
+    "condition_final_executor_checks": 1620,
+    "id_ood_environment_sets_equal": true,
+    "id_rows": 162,
+    "ood_rows": 162,
+    "test_environments_disjoint_from_train_dev": true,
+    "test_environments_within_heldout_manifest": true
+  },
+  "formal_v4_result_audit": {
+    "environment_isolation": {
+      "dev_environments": 82,
+      "heldout_environments": 163,
+      "id_ood_environment_sets_equal": true,
+      "test_disjoint_from_train_dev": true,
+      "train_environments": 572
+    },
+    "id": {
+      "direct_condition": "frozen dataset candidate; not Direct Generation",
+      "environment_ids": 162,
+      "input_sha256": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+      "parse_failures": {
+        "executor_feedback.repair": 22,
+        "no_feedback.repair": 8,
+        "self_feedback.repair": 15,
+        "self_feedback.verification": 3,
+        "shuffled_executor_feedback.repair": 25
+      },
+      "rows": 162,
+      "run_errors": 0,
+      "shuffle_changed": 125,
+      "supplemental_diagnostics_included": false,
+      "unique_base_sample_ids": 162,
+      "unique_sample_ids": 162
+    },
+    "ood": {
+      "direct_condition": "frozen dataset candidate; not Direct Generation",
+      "environment_ids": 162,
+      "input_sha256": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d",
+      "parse_failures": {
+        "executor_feedback.repair": 68,
+        "no_feedback.repair": 21,
+        "self_feedback.repair": 28,
+        "self_feedback.verification": 7,
+        "shuffled_executor_feedback.repair": 68
+      },
+      "rows": 162,
+      "run_errors": 0,
+      "shuffle_changed": 0,
+      "supplemental_diagnostics_included": false,
+      "unique_base_sample_ids": 162,
+      "unique_sample_ids": 162
+    }
+  },
+  "freeze": {
+    "freeze_id": "project6-6x6-seed42-20261116",
+    "heldout_environment_manifest_disjoint_from_train_dev": true,
+    "ppnl_commit": "5fd0376fc50ae9860bc986085165ebac5675fd44",
+    "seed": 42,
+    "train_dev_budget_per_locked_v4_config": {
+      "dev_examples": {
+        "generation": 100,
+        "repair": 50,
+        "verification": 50
+      },
+      "dev_total": 200,
+      "training_examples": {
+        "generation": 2000,
+        "repair": 1000,
+        "verification": 1000
+      },
+      "training_total": 4000
+    },
+    "train_dev_environment_split_pairwise_disjoint": true
+  },
+  "overall_status": "PASS_WITH_UNVERIFIED_ITEMS",
+  "ppnl_source_audit": {
+    "commit": "5fd0376fc50ae9860bc986085165ebac5675fd44",
+    "converted_records": 36569,
+    "excluded_manifest_positions_exact": true,
+    "files": [
+      {
+        "converted": 15989,
+        "file": "1_train_set_6x6_samples.json",
+        "records": 16032,
+        "required_fields_missing": 0,
+        "sha256": "b20a44269cff617abd5132d3ad209f72fb0ce92f78b4eaefc5aa8a92fac093e2",
+        "unreachable_excluded": 43
+      },
+      {
+        "converted": 1999,
+        "file": "1dev_set_6x6_samples.json",
+        "records": 2004,
+        "required_fields_missing": 0,
+        "sha256": "aad6f181c4eff903c1f262ae009f2c3ac2d0f787abae4765c51976fd1ee8c574",
+        "unreachable_excluded": 5
+      },
+      {
+        "converted": 2001,
+        "file": "1_goals_test_seen_6x6_samples.json",
+        "records": 2004,
+        "required_fields_missing": 0,
+        "sha256": "ebdc305d207b0fda3d147b76ddd93fdecdb879dd5bd6acfad90bd242c15a2507",
+        "unreachable_excluded": 3
+      },
+      {
+        "converted": 5027,
+        "file": "1goals_unseen_6x6_samples.json",
+        "records": 5040,
+        "required_fields_missing": 0,
+        "sha256": "ee841e3adb907116471989331f0e4cffed16038c46592491abdd7bafd34d432e",
+        "unreachable_excluded": 13
+      },
+      {
+        "converted": 3689,
+        "file": "1_goals_test_unseen_5x5_samples.json",
+        "records": 3750,
+        "required_fields_missing": 0,
+        "sha256": "f34edfe112d248087ae76366c4f4e56cc0e0d31729d0bd981b6c8656344b32cd",
+        "unreachable_excluded": 61
+      },
+      {
+        "converted": 3750,
+        "file": "1_goals_test_unseen_7x7_samples.json",
+        "records": 3750,
+        "required_fields_missing": 0,
+        "sha256": "db358fd01da87004c2d62551e44cfcb506cb00e88aba29815ebc0fd1c288eb58",
+        "unreachable_excluded": 0
+      },
+      {
+        "converted": 4114,
+        "file": "1_goals_test_unseen_6x6more_obstacles_samples.json",
+        "records": 4500,
+        "required_fields_missing": 0,
+        "sha256": "8825fee0599751b4da946b9b6a75808bd9aeff8a5595e8db9e833ee38828b16d",
+        "unreachable_excluded": 386
+      }
+    ],
+    "raw_records": 37080,
+    "source": "https://github.com/MohamedAghzal/llms-as-path-planners.git",
+    "status": "passed",
+    "unreachable_excluded": 511
+  },
+  "raw_ppnl_files_tracked_in_git": false,
+  "unverified_items": [
+    "Full frozen Held-out JSONL is absent in this checkout; only the checked manifest and formal paired candidate inputs are available."
+  ]
+}
