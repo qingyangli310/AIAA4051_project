@@ -1,5 +1,13 @@
 # Project 6 结构、接口与运行指南
 
+## 当前研究结果口径
+
+V4 是已完成的正式冻结 ID/OOD Dataset Candidate 比较；其中 Direct 直接评分输入的
+损坏候选，不调用 Generator。V5 仅为 Dev 诊断。V6 的后续 held-out 记录保持
+`posthoc_exposed_test` 状态，不能写成新的盲测，也不替换 V4。真正的 Direct
+Generation 需要引用单独调用 Generator 的逐样本运行。逐项数据质量检查见
+[`FINAL_REPORT_MEMBER_A_SECTIONS.md`](../report/FINAL_REPORT_MEMBER_A_SECTIONS.md)。
+
 ```text
 Project 6
 ├── configs/                   实验配置

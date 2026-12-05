@@ -6,10 +6,13 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from src.data.build_nov14_dataset import shortest_path
+from src.data.environment import environment_id as canonical_environment_id
 from src.data.ppnl_io import load_records
 
 
 CONDITIONS = {"id_single_error", "ood_double_error"}
+GRID_FIELDS = ("environment_id", "rows", "cols", "start", "goal", "obstacles")
 
 
 def load_candidate_records(
@@ -18,37 +21,23 @@ def load_candidate_records(
     condition: str,
     limit: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Load ID/OOD candidates without exposing reference plans to models."""
+    """Load candidates, validating the entire source before applying ``limit``."""
     if condition not in CONDITIONS:
         raise ValueError(f"condition must be one of {sorted(CONDITIONS)}")
-    rows = load_records(path)
-    if limit is not None:
-        if limit < 1:
-            raise ValueError("limit must be positive")
-        rows = rows[:limit]
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("limit must be a positive integer")
 
+    rows = load_records(path)
+    validate_candidate_ids(rows)
     output: list[dict[str, Any]] = []
-    seen_sample_ids: set[str] = set()
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             raise ValueError(f"row {index} must be an object")
         grid = _normalize_grid(row)
         candidate = _candidate_plan(row)
-        sample_id = row.get("sample_id", row.get("example_id", row.get("id")))
-        base_sample_id = row.get("base_sample_id")
-        environment_id = row.get("environment_id", grid["environment_id"])
-        if not sample_id or not base_sample_id or not environment_id:
-            raise ValueError(
-                f"row {index} requires sample, base-sample, and environment IDs"
-            )
-        sample_id, base_sample_id, environment_id = (
-            str(sample_id),
-            str(base_sample_id),
-            str(environment_id),
-        )
-        if sample_id in seen_sample_ids:
-            raise ValueError(f"duplicate sample_id: {sample_id}")
-        seen_sample_ids.add(sample_id)
+        sample_id = _sample_id(row)
+        base_sample_id = row["base_sample_id"]
+        environment_id = grid["environment_id"]
 
         corruption = deepcopy(row.get("corruption_type"))
         if condition == "id_single_error":
@@ -72,7 +61,36 @@ def load_candidate_records(
                 "optimal_length": _optimal_length(row),
             }
         )
-    return output
+    return output if limit is None else output[:limit]
+
+
+def _sample_id(row: dict[str, Any]) -> str:
+    return row.get("sample_id", row.get("example_id", row.get("id")))
+
+
+def validate_candidate_ids(rows: list[dict[str, Any]]) -> None:
+    """Reject missing or duplicate IDs across all candidate rows."""
+    seen = {"sample_id": set(), "base_sample_id": set()}
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise ValueError(f"row {index} must be an object")
+        for key, value in (("sample_id", _sample_id(row)),
+                           ("base_sample_id", row.get("base_sample_id"))):
+            if not isinstance(value, str) or not value or value != value.strip():
+                raise ValueError(f"row {index} has invalid {key}")
+            if value in seen[key]:
+                raise ValueError(f"duplicate {key}: {value}")
+            seen[key].add(value)
+
+
+def validate_candidate_grid(record: dict[str, Any], runtime_grid: dict[str, Any]) -> None:
+    """Require the candidate's declared grid to equal the grid the pipeline uses."""
+    _normalize_grid(record)
+    runtime = _normalize_grid({"grid": runtime_grid})
+    candidate = _normalize_grid(record)
+    if candidate != runtime:
+        differing = [field for field in GRID_FIELDS if candidate[field] != runtime[field]]
+        raise ValueError(f"candidate grid differs from runtime grid: {differing}")
 
 
 def _candidate_plan(row: dict[str, Any]) -> list[str]:
@@ -97,12 +115,16 @@ def _candidate_plan(row: dict[str, Any]) -> list[str]:
 
 def _normalize_grid(row: dict[str, Any]) -> dict[str, Any]:
     task_input = row.get("input")
-    if isinstance(task_input, dict) and isinstance(task_input.get("grid"), dict):
-        source = task_input["grid"]
-    else:
-        source = row.get("grid", row)
-    if not isinstance(source, dict):
-        raise ValueError("record requires a grid object")
+    nested = task_input.get("grid") if isinstance(task_input, dict) else None
+    top_level = row.get("grid")
+    if isinstance(nested, dict) and isinstance(top_level, dict):
+        if _normalize_grid_fields(nested, row) != _normalize_grid_fields(top_level, row):
+            raise ValueError("input.grid and grid fields disagree")
+    source = nested if isinstance(nested, dict) else top_level if isinstance(top_level, dict) else row
+    return _normalize_grid_fields(source, row)
+
+
+def _normalize_grid_fields(source: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
     grid = deepcopy(source)
     if "rows" not in grid or "cols" not in grid:
         size = grid.get("grid_size", grid.get("size"))
@@ -111,19 +133,50 @@ def _normalize_grid(row: dict[str, Any]) -> dict[str, Any]:
         grid["rows"], grid["cols"] = size
     if not grid.get("environment_id"):
         grid["environment_id"] = row.get("environment_id")
-    required = ("environment_id", "rows", "cols", "start", "goal", "obstacles")
-    missing = [field for field in required if grid.get(field) is None]
+    missing = [field for field in GRID_FIELDS if grid.get(field) is None]
     if missing:
         raise ValueError(f"grid is missing required fields: {missing}")
-    return {field: deepcopy(grid[field]) for field in required}
+    rows, cols = grid["rows"], grid["cols"]
+    if any(type(value) is not int or value <= 0 for value in (rows, cols)):
+        raise ValueError("grid dimensions must be positive integers")
+    for alias in ("grid_size", "size"):
+        if alias in grid and grid[alias] not in ([rows, cols], (rows, cols)):
+            raise ValueError("grid dimensions disagree with size alias")
+    if not isinstance(grid["obstacles"], (list, tuple)):
+        raise ValueError("obstacles must be a coordinate sequence")
+    for point in (grid["start"], grid["goal"], *grid["obstacles"]):
+        if (
+            not isinstance(point, (list, tuple))
+            or len(point) != 2
+            or any(type(value) is not int for value in point)
+            or not (0 <= point[0] < rows and 0 <= point[1] < cols)
+        ):
+            raise ValueError("invalid grid coordinate")
+    obstacles = sorted([list(point) for point in grid["obstacles"]])
+    if len({tuple(point) for point in obstacles}) != len(obstacles):
+        raise ValueError("duplicate obstacles")
+    for key in ("start", "goal"):
+        grid[key] = list(grid[key])
+        if grid[key] in obstacles:
+            raise ValueError(f"{key} is blocked")
+    grid["obstacles"] = obstacles
+    environment_id = grid["environment_id"]
+    if row.get("environment_id", environment_id) != environment_id:
+        raise ValueError("row and grid environment_id disagree")
+    expected = canonical_environment_id(rows, cols, obstacles)
+    if environment_id != expected:
+        raise ValueError("environment_id does not match canonical grid")
+    return {field: deepcopy(grid[field]) for field in GRID_FIELDS}
 
 
 def _optimal_length(row: dict[str, Any]) -> int | None:
-    explicit = row.get("optimal_length")
-    if isinstance(explicit, int) and explicit >= 0:
-        return explicit
-    for field in ("shortest_plan", "target_plan", "reference_actions", "original_plan"):
-        plan = row.get(field)
-        if isinstance(plan, list):
-            return len(plan)
-    return None
+    """Return a BFS-verified optimum or ``None`` when no trusted value exists."""
+    declared = [row[key] for key in ("shortest_length", "optimal_length")
+                if row.get(key) is not None]
+    if not declared:
+        return None
+    shortest = shortest_path(_normalize_grid(row))
+    if shortest is None or any(type(value) is not int or value != len(shortest)
+                               for value in declared):
+        raise ValueError("declared optimal length disagrees with BFS")
+    return declared[0]

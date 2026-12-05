@@ -25,12 +25,31 @@ python scripts/demo_executor_and_leakage.py
 统一的真实模型比较入口为 `scripts/run_full_pipeline.py`。它对每个网格只运行
 一次 Generator，并让 Direct、Self-feedback、Executor-feedback 和可选的
 no-feedback / shuffled-feedback 条件共享同一候选路径。正式 Test 运行必须提供
-已锁定的 `configs/final_pipeline.yaml`，防止在 primary model 未确认时消耗冻结测试集。
+已锁定的 [`configs/final_pipeline_v4_locked.yaml`](configs/final_pipeline_v4_locked.yaml)。
+正式 V4 ID/OOD 结果已归档且测试集已曝光；不要将再次运行称作盲测。V6 是单独的
+`posthoc_exposed_test` 后续评估。
 
 - [统一 Pipeline 运行与验收](docs/FINAL_PIPELINE_RUNBOOK.md)
 - [最终报告内容骨架](report/REPORT_OUTLINE.md)
 - [最新 Repair v6 在线 ID/OOD 与端到端测试（post-hoc）](results/REPAIR_V6_FULL_TEST.md)
 - [Repair v6 复现与运行说明](docs/REPAIR_V6_RUNBOOK.md)
 - [展示材料内容骨架](poster/PRESENTATION_OUTLINE.md)
+- [数据与 Executor 最终报告章节](report/FINAL_REPORT_MEMBER_A_SECTIONS.md)
+- [模型、checkpoint、训练数据与硬件溯源](docs/MODEL_PROVENANCE.md)
+
+## 结果口径
+
+- **V4 formal ID/OOD**：锁定正式配置和 162 对逐样本记录在
+  `results/final_pipeline_v4_{id,ood}/`。其中 Direct 是冻结损坏路径的
+  **Direct Candidate**，不是 Direct Generation；Generator 在该 Dataset
+  Candidate 模式中未调用。
+- **V5**：只用于 Dev 选择与诊断，不是正式 Test 结果。
+- **V6**：后续模型的 `posthoc_exposed_test` 结果，保留其后验评估标签，不替代 V4。
+- **审计与配对分析**：运行
+  `python scripts/audit_final_pipeline_results.py` 和
+  `python scripts/analyze_final_pipeline_pairs.py`。结果分析只读取逐样本记录。
+- **V6 可移植入口**：`python scripts/run_v6_locked_evaluation.py --help`。
+  各路径可以覆盖，但数据与 checkpoint 哈希必须继续匹配锁定配置；Runner
+  不下载权重，也会拒绝尚未从 Git LFS 物化的指针文件。
 
 冻结版本为 `project6-6x6-seed42-20261116`。共享 Train/Dev 分别有 17,510 和 2,517 条基础记录。Part 1 历史训练子集总计 4,000 条（Generation 1,000、Verification 1,500、Repair 1,500）。最终数据预算使用 Generation 2,000、Verification 1,000、Repair 1,000；Dev 使用 100 / 50 / 50。历史数据与最终数据不得混成一次正式实验。冻结 ID/OOD 条件有 162 组配对。
