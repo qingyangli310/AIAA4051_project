@@ -5,7 +5,7 @@
 ## 权重和校验
 
 - [Generator v9 `checkpoint-final`](../../artifacts/generation_trace_v9/checkpoint-final)，HPC 作业 `853633`，Dev 选定第 3 轮，输出为 `trace_only`，greedy 解码，最多生成 128 个 token。
-- [Text Verifier v9 坐标判断](../../external/flan-t5-base)，原始 `google/flan-t5-base`，revision `7bcac572ce56db69c1ea7c8af255c5d7c9672fc2`，固定阈值 `-0.2637810707092285`。
+- [Text Verifier v9 坐标判断](../../external/flan-t5-base)，原始 `google/flan-t5-base`，revision `7bcac572ce56db69c1ea7c8af255c5d7c9672fc2`，固定阈值 `-0.2637810707092285`。[上游快照](https://huggingface.co/google/flan-t5-base/tree/7bcac572ce56db69c1ea7c8af255c5d7c9672fc2) · [Apache 2.0 许可](../../external/flan-t5-base/LICENSE)
 - [Text Verifier v9 动作判断](../../artifacts/verifier_v7/checkpoint-best)，HPC 作业 `909760`，选定第 2 轮，同时加载 `model.safetensors` 与 `step_head.safetensors`。Text Verifier v9 组合这两条判断路径。
 
 克隆到能访问此 GitHub 仓库的环境后，在仓库根目录获取权重并校验。`SHA256SUMS` 也用于校验随附的四份原始日志。
