@@ -105,6 +105,41 @@ failures; adding those requires a new data hash and separate training run.
 
 ## Live frozen evaluation
 
+### Independent V6 no-feedback baseline
+
+Use the independent baseline runner to reproduce the no-feedback column in the
+[V6 results report](../results/REPAIR_V6_FULL_TEST.md). It reuses the frozen
+no-feedback training candidates and regenerates the exact 500 Train and 50 Dev
+rows. Training starts from the pinned Generator v9 checkpoint. At evaluation,
+the Executor selects failed candidates and the model receives the grid and
+candidate path, with `Diagnosis: none`. It generates a full trace from the
+original start using four beams. The Executor scores the top model output.
+
+From the repository root with the project CUDA requirements installed:
+
+```bash
+python scripts/run_v6_independent_no_feedback.py prepare \
+  --output results/independent_v6_data
+CUDA_VISIBLE_DEVICES=0 python scripts/run_v6_independent_no_feedback.py train \
+  --generator-checkpoint artifacts/generation_trace_v9/checkpoint-final \
+  --data results/independent_v6_data \
+  --output results/independent_v6_training
+for split in dev100 id ood; do
+  python scripts/run_v6_independent_no_feedback.py evaluate \
+    --split "$split" \
+    --checkpoint results/independent_v6_training/checkpoint-final \
+    --output "results/independent_v6_${split}"
+done
+```
+
+Use a materialized Generator v9 checkpoint for training. To evaluate an
+existing independent checkpoint, pass its directory to `--checkpoint`.
+The runner checks input hashes and writes the checkpoint hash to each report.
+The archived counts are 78/100 (Dev100), 122/162 (ID), and 122/162 (OOD).
+ID and OOD use the previously exposed frozen candidates.
+
+### Archived V6 Resume evaluation
+
 The archived V6 run was completed on 2026-12-01 and is marked
 `posthoc_exposed_test`; it does not replace the formal V4 result. The portable
 runner resolves repository-relative defaults and accepts machine-specific

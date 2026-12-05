@@ -26,6 +26,8 @@ candidates, the v6 Resume Executor-feedback system solved 26 more ID cases
 and 30 more OOD cases. The comparison includes both checkpoint and repair
 procedure differences. The new checkpoint and input hashes are recorded in
 [the independent baseline report](repair_v6_independent_no_feedback_report.json).
+See [the independent baseline runbook](../docs/REPAIR_V6_RUNBOOK.md#independent-v6-no-feedback-baseline)
+for the training and evaluation commands.
 The original per-run archives below retain their historical v4 baseline.
 
 The original live generate-verify-repair run on held-out grids remains a
