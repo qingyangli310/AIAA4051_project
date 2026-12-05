@@ -1,0 +1,22 @@
+{
+  "stage": "smoke",
+  "scope": "dev",
+  "condition": "executor_feedback",
+  "input_sha256": "3d143c9e07f1d680f7ae343c174f43dbaee4de1cb88670b5a5b7fd62fb047d82",
+  "repair_checkpoint_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+  "repair_prompt_protocol": "resume_trace_v1",
+  "repair_output_format": "trace_only",
+  "repair_num_beams": 4,
+  "input_rows": 3,
+  "completed_rows": 3,
+  "error_rows": 0,
+  "success_rows": 3,
+  "repair_attempts": 1,
+  "recovered_failures": 1,
+  "environment": {
+    "gpu": "NVIDIA RTX A6000",
+    "cuda_runtime": "12.4",
+    "pytorch": "2.6.0+cu124",
+    "transformers": "4.57.6"
+  }
+}

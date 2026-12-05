@@ -38,6 +38,17 @@ Machine-readable findings are saved in
 
 ## Requests for owners before final publication
 
+The selected Repair V6 Resume weight file was verified by hashing the
+materialized server checkpoint. Its hash matches the locked configuration
+and the Git LFS pointer. The final Executor-feedback interface also passed a
+three-row CUDA Dev smoke run, including one successful Repair call. The
+[smoke record](../results/repair_v6_resume/executor_smoke_20261206.json)
+identifies the verified runtime as NVIDIA RTX A6000, PyTorch 2.6.0+cu124,
+CUDA runtime 12.4, and Transformers 4.57.6. The original training report and
+training log contain no per-job environment snapshot, so those versions are
+verified for this smoke run. The historical runbook records the same
+environment for the December 1 work.
+
 - **Member B:** confirm the V4 Verification checkpoint's original GPU model and
   PyTorch/Transformers versions, if available in the job log. Confirm that the
   `c125...` checkpoint pointer is the exact weight used by both V4 result runs.

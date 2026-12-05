@@ -3,8 +3,9 @@
 Upstream is Generator v9 (weight SHA-256
 `bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9`)
 and **TextVerifierV9**, using v7 movement weights and the original Flan-T5
-coordinate matcher. This is a Dev-only successor; the formal v4 protocol is
-unchanged.
+coordinate matcher. The team selected Executor-feedback with this Repair
+checkpoint as the final pipeline. The frozen V4 protocol remains the
+historical formal baseline, and the V6 frozen scores are post-hoc.
 
 `resume_trace_v1` sets the start to the state before the verifier's reported
 error, asks for a Generator-v9-format Trace from that state, and prepends the
@@ -64,8 +65,10 @@ describe these Dev experiments as a new blind Test.
 
 ## CUDA results, 2026-12-01
 
-A6000 server, PyTorch 2.6.0+cu124, Transformers 4.57.6. Training took
-294.81 seconds. Starting weights matched the frozen Generator SHA above.
+The historical runbook records an A6000 server, PyTorch 2.6.0+cu124, and
+Transformers 4.57.6 for the December 1 work. The original training report
+records CUDA and a training time of 294.81 seconds. Starting weights matched
+the frozen Generator SHA above.
 Final bfloat16 weight SHA-256:
 `aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea`.
 
@@ -137,6 +140,28 @@ existing independent checkpoint, pass its directory to `--checkpoint`.
 The runner checks input hashes and writes the checkpoint hash to each report.
 The archived counts are 78/100 (Dev100), 122/162 (ID), and 122/162 (OOD).
 ID and OOD use the previously exposed frozen candidates.
+
+### Final Executor-feedback smoke run
+
+Run on the first three frozen **Dev** Generator inputs using the selected
+checkpoints. The runner verifies weight and input hashes before inference.
+TextVerifierV9 loads its pinned weights and the Executor supplies the
+diagnosis for the selected branch. The historical comparison is still
+available by omitting `--executor-only`.
+
+```bash
+python scripts/run_v6_locked_evaluation.py --stage smoke --executor-only \
+  --generator-checkpoint /path/to/generator-v9 \
+  --verifier-checkpoint /path/to/verifier-v7 \
+  --verifier-base-checkpoint /path/to/flan-t5-base \
+  --repair-checkpoint /path/to/repair-v6 \
+  --output-root /path/to/new-results
+```
+
+The result directory is `pipeline_v6_executor_smoke`. This smoke command
+requires the selected model weights and the Verifier base snapshot.
+The [December 6 smoke record](../results/repair_v6_resume/executor_smoke_20261206.json)
+records three completed rows and one successful Repair call.
 
 ### Archived V6 Resume evaluation
 
