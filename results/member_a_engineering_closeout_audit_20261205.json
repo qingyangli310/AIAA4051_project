@@ -18,12 +18,19 @@
       "status": "passed"
     },
     "heldout_test": {
-      "manifest_environment_count": 163,
-      "manifest_rows": 4989,
-      "manifest_sha256": "2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89",
+      "base_sample_id_provenance_verified": 4989,
+      "base_sample_id_unique": true,
+      "canonical_environment_ids_verified": 4989,
+      "environment_count": 163,
+      "nonoptimal_executor_verified": 4989,
+      "nonoptimal_unavailable_and_explicit": 0,
+      "official_plan_executor_verified": 4989,
       "path": "data/processed/nov14/heldout_test.jsonl",
-      "reason": "Full frozen Held-out JSONL is absent in this checkout; only the checked manifest and formal paired candidate inputs are available.",
-      "status": "UNVERIFIED_PROTECTED_PAYLOAD_UNAVAILABLE"
+      "rows": 4989,
+      "sha256": "2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89",
+      "shortest_bfs_and_executor_verified": 4989,
+      "source_file_index_unique": true,
+      "status": "passed"
     },
     "train": {
       "base_sample_id_provenance_verified": 17510,
@@ -42,7 +49,7 @@
     }
   },
   "derived_frozen_artifacts": {
-    "checked_count": 25,
+    "checked_count": 26,
     "checks": {
       "data/manifests/dev.json": {
         "sha256": "626d2c07ae8de4e08e3be28d1194c73f72f1ad7b54eb42ca7aad5aaed2f2c12d",
@@ -70,6 +77,10 @@
       },
       "data/processed/nov14/dev.jsonl": {
         "sha256": "7c3f490b65e21b005fdde4b2d70c1d74dd1db655b065d505c5ce1be28db2f20f",
+        "status": "passed"
+      },
+      "data/processed/nov14/heldout_test.jsonl": {
+        "sha256": "2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89",
         "status": "passed"
       },
       "data/processed/nov14/train.jsonl": {
@@ -145,10 +156,8 @@
         "status": "passed"
       }
     },
-    "heldout_payload_missing_is_reported_unverified": true,
-    "missing": [
-      "data/processed/nov14/heldout_test.jsonl"
-    ]
+    "heldout_payload_missing_is_reported_unverified": false,
+    "missing": []
   },
   "excluded_manifest": {
     "all_have_source_file_and_index": true,
@@ -292,7 +301,7 @@
     },
     "train_dev_environment_split_pairwise_disjoint": true
   },
-  "overall_status": "PASS_WITH_UNVERIFIED_ITEMS",
+  "overall_status": "PASS",
   "ppnl_source_audit": {
     "commit": "5fd0376fc50ae9860bc986085165ebac5675fd44",
     "converted_records": 36569,
@@ -361,7 +370,5 @@
     "unreachable_excluded": 511
   },
   "raw_ppnl_files_tracked_in_git": false,
-  "unverified_items": [
-    "Full frozen Held-out JSONL is absent in this checkout; only the checked manifest and formal paired candidate inputs are available."
-  ]
+  "unverified_items": []
 }
