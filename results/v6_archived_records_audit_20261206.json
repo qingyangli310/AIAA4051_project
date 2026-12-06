@@ -1,0 +1,219 @@
+{
+  "audit_id": "v6-archived-records-readonly-20261206",
+  "config": "configs/pipeline_v6_posthoc_locked.json",
+  "evaluation_status": "posthoc_exposed_test",
+  "groups": {
+    "generation": {
+      "candidate_executor_labels_recomputed_rows": 162,
+      "candidate_sha256_recomputed_rows": 162,
+      "condition_success_metrics": {
+        "direct": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.9872241579558653,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 123,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.7592592592592593,
+          "success_rate_reported": 0.7592592592592593,
+          "successes_recomputed": 123,
+          "successes_reported": 123
+        },
+        "executor_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.9708782502900148,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 153,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.9444444444444444,
+          "success_rate_reported": 0.9444444444444444,
+          "successes_recomputed": 153,
+          "successes_reported": 153
+        },
+        "no_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.9872241579558653,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 123,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.7592592592592593,
+          "success_rate_reported": 0.7592592592592593,
+          "successes_recomputed": 123,
+          "successes_reported": 123
+        },
+        "self_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.9655161920468042,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 147,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.9074074074074074,
+          "success_rate_reported": 0.9074074074074074,
+          "successes_recomputed": 147,
+          "successes_reported": 147
+        }
+      },
+      "final_executor_replays": 648,
+      "generator_parse_success_rows": 162,
+      "input_sha256": "295145cf0c082b8e34cefde5d3b272cdcfefbc3335ee6380e326c183f0176f72",
+      "path": "results/pipeline_v6_live_generation/records.jsonl",
+      "report_path": "results/pipeline_v6_live_generation/report.json",
+      "report_scope": "posthoc_exposed_test",
+      "rows": 162,
+      "status": "passed_with_metric_scope_limits",
+      "unique_base_sample_ids": 162,
+      "unique_example_ids": 162,
+      "unique_sample_ids": null,
+      "unverified_metrics": [
+        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      ]
+    },
+    "id": {
+      "candidate_executor_labels_recomputed_rows": 162,
+      "candidate_sha256_recomputed_rows": 162,
+      "condition_success_metrics": {
+        "direct": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": null,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 0,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.0,
+          "success_rate_reported": 0.0,
+          "successes_recomputed": 0,
+          "successes_reported": 0
+        },
+        "executor_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.8248917748917745,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 148,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.9135802469135802,
+          "success_rate_reported": 0.9135802469135802,
+          "successes_recomputed": 148,
+          "successes_reported": 148
+        },
+        "no_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.961345966958212,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 98,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.6049382716049383,
+          "success_rate_reported": 0.6049382716049383,
+          "successes_recomputed": 98,
+          "successes_reported": 98
+        },
+        "self_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.8164086912288346,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 139,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.8580246913580247,
+          "success_rate_reported": 0.8580246913580247,
+          "successes_recomputed": 139,
+          "successes_reported": 139
+        }
+      },
+      "final_executor_replays": 648,
+      "generator_parse_success_rows": null,
+      "input_sha256": "283bde1bc2cdb1005f32a1929607e1f7051ff56fc61e9d0dabeab0d26e6734c8",
+      "path": "results/pipeline_v6_live_id/records.jsonl",
+      "report_path": "results/pipeline_v6_live_id/report.json",
+      "report_scope": "posthoc_exposed_test",
+      "rows": 162,
+      "status": "passed_with_metric_scope_limits",
+      "unique_base_sample_ids": 162,
+      "unique_example_ids": 162,
+      "unique_sample_ids": 162,
+      "unverified_metrics": [
+        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      ]
+    },
+    "ood": {
+      "candidate_executor_labels_recomputed_rows": 162,
+      "candidate_sha256_recomputed_rows": 162,
+      "condition_success_metrics": {
+        "direct": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": null,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 0,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.0,
+          "success_rate_reported": 0.0,
+          "successes_recomputed": 0,
+          "successes_reported": 0
+        },
+        "executor_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.5814395765053658,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 152,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.9382716049382716,
+          "success_rate_reported": 0.9382716049382716,
+          "successes_recomputed": 152,
+          "successes_reported": 152
+        },
+        "no_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.9371882086167802,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 84,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.5185185185185185,
+          "success_rate_reported": 0.5185185185185185,
+          "successes_recomputed": 84,
+          "successes_reported": 84
+        },
+        "self_feedback": {
+          "denominator_reported": 162,
+          "mean_optimality_reported": 0.5890264606018031,
+          "optimality_independently_recomputed": false,
+          "optimality_rows_reported": 146,
+          "success_count_matches": true,
+          "success_rate_matches": true,
+          "success_rate_recomputed": 0.9012345679012346,
+          "success_rate_reported": 0.9012345679012346,
+          "successes_recomputed": 146,
+          "successes_reported": 146
+        }
+      },
+      "final_executor_replays": 648,
+      "generator_parse_success_rows": null,
+      "input_sha256": "3c44fc60da1c8fae58294e958d5dcb1abde81a307196d9dae537720ab38d068d",
+      "path": "results/pipeline_v6_live_ood/records.jsonl",
+      "report_path": "results/pipeline_v6_live_ood/report.json",
+      "report_scope": "posthoc_exposed_test",
+      "rows": 162,
+      "status": "passed_with_metric_scope_limits",
+      "unique_base_sample_ids": 162,
+      "unique_example_ids": 162,
+      "unique_sample_ids": 162,
+      "unverified_metrics": [
+        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      ]
+    }
+  },
+  "locked_conditions": [
+    "direct",
+    "self_feedback",
+    "executor_feedback",
+    "no_feedback"
+  ],
+  "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+  "scope_note": "No models were run. The three existing JSONL archives and reports were read only."
+}
