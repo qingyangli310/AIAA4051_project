@@ -28,6 +28,7 @@ weight availability and SHA checks are indexed in
 
 - [项目结构、接口和运行指南](docs/PROJECT6_UNIFIED_GUIDE.md)
 - [实验进度、结果与 checkpoint 索引](docs/PROJECT6_EXPERIMENT_INDEX.md)
+- [2026-12-06 工程最终验收记录](docs/PROJECT6_ENGINEERING_FINAL_ACCEPTANCE.md)
 - [分支整合报告](docs/PROJECT6_INTEGRATION_REPORT.md)
 - [原团队协议](docs/Project6_团队统一协议.md)
 

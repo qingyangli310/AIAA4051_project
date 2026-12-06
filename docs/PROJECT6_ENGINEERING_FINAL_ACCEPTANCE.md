@@ -12,11 +12,11 @@ Audit date: 2026-12-06. Baseline: latest fetched `main` at `a2aa86a128f797e2126d
 | ID/OOD | PASS | 162 each, one-to-one base IDs and identical environment sets; candidate hashes and Executor labels checked; both disjoint from Train/Dev. |
 | Canonical Executor | PASS | Four movement error classes, 0-based step convention, `goal_not_reached` valid/success distinction and C compatibility test checked. |
 | V4 formal records | PASS | Existing read-only audit replays candidate plus five conditions for ID/OOD; no run-error rows; Direct is Dataset Candidate, not Direct Generation. Historical formal status retained. |
-| V6 archive/config | PASS | Locked config identity and archived record scopes/hashes checked; V6 remains `posthoc_exposed_test`; not pooled with V4. Independent no-feedback remains its distinct v4 checkpoint. |
+| V6 archive/config | PARTIAL | Locked config and report-level `posthoc_exposed_test` designation checked; no fresh per-record V6 re-audit or model replay performed in this closeout. Independent no-feedback remains its distinct v4 checkpoint. |
 | V9 vs Trace paired analysis | PASS | 162 pairs per split; repaired output paired stats and McNemar archived separately; fixed Repair v4 estimand, post-hoc limitation explicit. |
 | Model assets | BLOCKED | Git LFS CLI/object store unavailable; 0/7 inspected assets runtime-ready in this checkout. Pointers are not weights. No model inference replay performed. |
 | Generator/TextVerifier/Repair live E2E | BLOCKED | Real weights unavailable; only static interface checks and the repository's existing Mock/smoke tests can run. |
-| CI | UNVERIFIED | Record GitHub Actions state for this PR after push; local tests do not substitute for remote CI. |
+| CI / PR | BLOCKED | Branch push succeeded, but GitHub Actions reported no push runs and the GitHub integration rejected PR creation with HTTP 403 (`Resource not accessible by integration`). Local `gh` auth is invalid. Create the PR from the branch URL below; then record CI. |
 
 ## Version and experiment boundaries
 
@@ -33,3 +33,5 @@ Audit date: 2026-12-06. Baseline: latest fetched `main` at `a2aa86a128f797e2126d
 - C: supply missing Repair v4 hyperparameters/hardware and V6 training GPU/software versions; confirm no-feedback checkpoint provenance. Existing information is indexed in `docs/MODEL_PROVENANCE.md` and should not be requested again.
 
 Reproduction commands and detailed audit outputs are in `docs/MEMBER_A_FINAL_HANDOVER.md`, `results/member_a_engineering_closeout_audit_20261205.json`, and `results/frozen_text_v9_repair_v4_paired_analysis.json`.
+
+Branch compare / PR creation: `https://github.com/qingyangli310/AIAA4051_project/compare/main...codex/final-engineering-freeze?expand=1`.
