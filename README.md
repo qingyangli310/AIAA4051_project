@@ -13,6 +13,22 @@
 - [分支整合报告](docs/PROJECT6_INTEGRATION_REPORT.md)
 - [原团队协议](docs/Project6_团队统一协议.md)
 
+## 最终模型与 V6 对照
+
+最终方案为 **Generator v9 + Text Verifier v9 + Repair v6（Executor-feedback）**。
+最终报告的 **no-feedback 对照使用独立训练的 Repair v6 checkpoint**。它接收网格和候选路径，不接收错误诊断，并从原始起点重写完整路径。
+
+| 冻结候选路径 | Repair v6 Executor-feedback | 独立 Repair v6 no-feedback |
+|---|---:|---:|
+| ID 单错误 | 148/162（91.36%） | 122/162（75.31%） |
+| OOD 双错误 | 152/162（93.83%） | 122/162（75.31%） |
+
+两列均为已曝光测试集上的后验评估（`posthoc_exposed_test`）。独立 V6 no-feedback 是在相同冻结候选上另行评估的对照。2026-12-01 原始运行的归档和锁定配置保留当时使用的 V4 no-feedback checkpoint，用于复现历史运行。V4 仍是历史正式基线，V5 归档为 Dev 诊断。
+
+- [结果与评估口径](results/REPAIR_V6_FULL_TEST.md)
+- [独立 V6 no-feedback 评估记录和 checkpoint SHA-256](results/repair_v6_independent_no_feedback_report.json)
+- [V6 no-feedback 复现命令](docs/REPAIR_V6_RUNBOOK.md#independent-v6-no-feedback-baseline)
+
 ## 快速验证
 
 在仓库根目录运行。从学校 GPU 环境运行模型前，请按运行指南检查 Python、PyTorch 和 CUDA 版本。

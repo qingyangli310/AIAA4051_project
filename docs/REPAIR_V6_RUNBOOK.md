@@ -107,8 +107,12 @@ failures; adding those requires a new data hash and separate training run.
 
 ### Independent V6 no-feedback baseline
 
-Use the independent baseline runner to reproduce the no-feedback column in the
-[V6 results report](../results/REPAIR_V6_FULL_TEST.md). It reuses the frozen
+The final V6 report uses the independently trained **Repair v6 no-feedback**
+checkpoint. Evaluate it with `scripts/run_v6_independent_no_feedback.py`.
+The December 1 locked runner reproduces the archived pipeline with its original
+V4 no-feedback checkpoint. See the [V6 results report](../results/REPAIR_V6_FULL_TEST.md).
+
+The independent baseline runner reuses the frozen
 no-feedback training candidates and regenerates the exact 500 Train and 50 Dev
 rows. Training starts from the pinned Generator v9 checkpoint. At evaluation,
 the Executor selects failed candidates and the model receives the grid and

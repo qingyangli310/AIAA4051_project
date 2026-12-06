@@ -1,6 +1,11 @@
-# Generator v9, TextVerifierV9, Repair v6: live CUDA evaluation
+# Generator v9, TextVerifierV9, Repair v6: post-hoc evaluation
 
-All three evaluation runs completed on 2026-12-01 with 162/162 rows and zero
+The selected system uses Repair v6 Resume Trace with Executor-feedback. The
+final report uses the **independently trained Repair v6 no-feedback checkpoint**
+as its no-feedback baseline. That baseline was evaluated separately on the
+same frozen ID/OOD candidates.
+
+All three original pipeline runs completed on 2026-12-01 with 162/162 rows and zero
 row-level runtime errors. Every model was inferred live. No archived Verifier
 predictions were substituted. Settings were locked before these runs; no
 training or decoding changes were selected on the resulting Test scores.
@@ -10,8 +15,8 @@ not fresh blind tests. The formal v4 results remain unchanged.
 
 | Input population | Direct | Self-feedback (v6 Resume) | Executor-feedback (v6 Resume) | Independent no-feedback v6 |
 |---|---:|---:|---:|---:|
-| Frozen ID single-error candidates | 0/162 | 139/162 (85.8%) | 148/162 (91.4%) | 122/162 (75.3%) |
-| Frozen OOD double-error candidates | 0/162 | 146/162 (90.1%) | 152/162 (93.8%) | 122/162 (75.3%) |
+| Frozen ID single-error candidates | 0/162 | 139/162 (85.8%) | 148/162 (91.36%) | 122/162 (75.31%) |
+| Frozen OOD double-error candidates | 0/162 | 146/162 (90.1%) | 152/162 (93.83%) | 122/162 (75.31%) |
 
 ID/OOD rows contain deliberately corrupted candidates. Their Direct zero
 scores measure the unmodified input candidates.
@@ -28,7 +33,8 @@ procedure differences. The new checkpoint and input hashes are recorded in
 [the independent baseline report](repair_v6_independent_no_feedback_report.json).
 See [the independent baseline runbook](../docs/REPAIR_V6_RUNBOOK.md#independent-v6-no-feedback-baseline)
 for the training and evaluation commands.
-The original per-run archives below retain their historical v4 baseline.
+The original per-run archives and [locked reproduction config](../configs/pipeline_v6_posthoc_locked.json)
+retain the v4 no-feedback checkpoint used on December 1.
 
 The original live generate-verify-repair run on held-out grids remains a
 separate evaluation:
