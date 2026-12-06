@@ -82,11 +82,14 @@ def audit_executor_contract() -> dict[str, Any]:
     }
 
 
-def _audit_derived_artifacts(repo: Path, freeze: dict[str, Any]) -> dict[str, Any]:
+def _audit_derived_artifacts(repo: Path, freeze: dict[str, Any],
+                             external_files: dict[str, Path] | None = None) -> dict[str, Any]:
     checked: dict[str, dict[str, Any]] = {}
     missing: list[str] = []
     for relative, expected_sha in freeze["derived_file_sha256"].items():
         path = repo / relative
+        if not path.is_file() and external_files and relative in external_files:
+            path = external_files[relative]
         if not path.is_file():
             missing.append(relative)
             continue
@@ -103,9 +106,9 @@ def _audit_derived_artifacts(repo: Path, freeze: dict[str, Any]) -> dict[str, An
 
 
 def _audit_available_split(repo: Path, split: str, freeze: dict[str, Any], split_manifest: dict[str, Any],
-                           source_records: dict[str, int]) -> dict[str, Any] | None:
+                           source_records: dict[str, int], path_override: Path | None = None) -> dict[str, Any] | None:
     relative = f"data/processed/nov14/{split}.jsonl"
-    path = repo / relative
+    path = path_override if path_override is not None else repo / relative
     if not path.is_file():
         return None
     expected = EXPECTED_SPLITS[split]
@@ -268,7 +271,8 @@ def _audit_excluded(excluded: dict[str, Any]) -> dict[str, Any]:
             "source_file_index_pairs_unique": True, "source_commit": excluded["source_commit"]}
 
 
-def audit(repo: Path = ROOT, ppnl_root: Path | None = None) -> dict[str, Any]:
+def audit(repo: Path = ROOT, ppnl_root: Path | None = None,
+          heldout_payload: Path | None = None) -> dict[str, Any]:
     repo = repo.resolve()
     if ppnl_root is None:
         ppnl_root = repo.parent / "ppnl_official/ppnl-spatial-temporal-reasoning/single_goal"
@@ -276,7 +280,11 @@ def audit(repo: Path = ROOT, ppnl_root: Path | None = None) -> dict[str, Any]:
     freeze = load_json(repo / "data/manifests/frozen_dataset_20261116.json")
     if freeze.get("freeze_id") != FREEZE_ID or freeze.get("seed") != 42 or freeze.get("ppnl", {}).get("commit") != PPNL_COMMIT:
         raise AssertionError("frozen Manifest identity/seed/source mismatch")
-    derived_artifact_audit = _audit_derived_artifacts(repo, freeze)
+    heldout_payload = heldout_payload.resolve() if heldout_payload else None
+    relative_heldout = "data/processed/nov14/heldout_test.jsonl"
+    external_files = ({relative_heldout: heldout_payload}
+                      if heldout_payload and heldout_payload.is_file() else None)
+    derived_artifact_audit = _audit_derived_artifacts(repo, freeze, external_files)
     source_counts = {entry["file"]: entry["records"] for entry in freeze["ppnl"]["files"]}
     split_manifests = {name: load_json(repo / f"data/manifests/{name}.json") for name in EXPECTED_SPLITS}
     split_results = {}
@@ -307,18 +315,20 @@ def audit(repo: Path = ROOT, ppnl_root: Path | None = None) -> dict[str, Any]:
         raise AssertionError("Held-out environment list count mismatch")
     heldout_relative = "data/processed/nov14/heldout_test.jsonl"
     heldout_expected_sha = freeze["derived_file_sha256"][heldout_relative]
-    heldout_local = _audit_available_split(repo, "heldout_test", freeze, heldout_manifest, source_counts)
+    heldout_local = _audit_available_split(repo, "heldout_test", freeze, heldout_manifest, source_counts,
+                                           heldout_payload)
     if heldout_local is None:
         heldout_status = {
             "status": "UNVERIFIED_PROTECTED_PAYLOAD_UNAVAILABLE",
             "path": heldout_relative,
+            "audited_from_separate_authorized_local_copy": bool(heldout_payload),
             "manifest_rows": heldout_manifest.get("sample_count"),
             "manifest_environment_count": heldout_manifest.get("environment_count"),
             "manifest_sha256": heldout_expected_sha,
             "reason": "Full frozen Held-out JSONL is absent in this checkout; only the checked manifest and formal paired candidate inputs are available.",
         }
     else:
-        heldout_rows = load_jsonl(repo / heldout_relative)
+        heldout_rows = load_jsonl(heldout_payload if heldout_payload else repo / heldout_relative)
         split_envs["heldout_test"] = {row["environment_id"] for row in heldout_rows}
         split_bases["heldout_test"] = {row["base_sample_id"] for row in heldout_rows}
         split_sources["heldout_test"] = {(row["source_file"], row["source_index"]) for row in heldout_rows}
@@ -402,9 +412,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=ROOT)
     parser.add_argument("--ppnl-root", type=Path)
+    parser.add_argument("--heldout-payload", type=Path,
+                        help="Optional authorized local full Held-out JSONL; read-only, never copied.")
     parser.add_argument("--output", type=Path, default=ROOT / "results/member_a_engineering_closeout_audit_20261205.json")
     args = parser.parse_args(argv)
-    result = audit(args.repo, args.ppnl_root)
+    result = audit(args.repo, args.ppnl_root, args.heldout_payload)
     rendered = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rendered, encoding="utf-8")

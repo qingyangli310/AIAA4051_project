@@ -1,5 +1,23 @@
 # AIAA4051 Project 6 — Grid path planning with feedback
 
+## Recommended post-hoc system (2026-12-06)
+
+The repository's recommended current model lineup is Generator v9 + Text
+Verifier v9 + Resume Trace Repair v6, with the canonical Executor as the final
+acceptance check. Use the locked identity and hashes in
+[`configs/pipeline_v6_posthoc_locked.json`](configs/pipeline_v6_posthoc_locked.json).
+The V6 ID/OOD results are `posthoc_exposed_test`, not a new blind test. Keep
+Direct, Self-feedback, Executor-feedback and the independently trained
+no-feedback v4 condition separate; V4 remains the historical formal record,
+and V5 remains Dev diagnostics. Do not combine V4/V6 statistics.
+
+For current pipeline entry points and replay limits see
+[`docs/REPAIR_V6_RUNBOOK.md`](docs/REPAIR_V6_RUNBOOK.md). For the unified
+environment/install/test/data audit guide see
+[`docs/PROJECT6_UNIFIED_GUIDE.md`](docs/PROJECT6_UNIFIED_GUIDE.md). Model
+weight availability and SHA checks are indexed in
+[`docs/MODEL_PROVENANCE.md`](docs/MODEL_PROVENANCE.md).
+
 研究比较 **Direct Generation、Self-feedback 和 Executor-feedback**。在相同地图和初始候选路径上，观察反馈与 Repair 对最终成功率的影响。Generator 是对照实验的共同输入。模型选择使用 Dev，正式测试使用冻结的 ID/OOD 条件。
 
 | 成员 | 模块 | 主要入口 |

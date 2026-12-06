@@ -16,13 +16,13 @@ The freeze is `project6-6x6-seed42-20261116`, seed `42`, from PPNL commit `5fd03
 |---|---:|---:|---|---|
 | Train | 572 | 17,510 | `765e66a975faffedc28893f23eb50dd5b7d1c68e4ee5f27ec08dcb3d842cdd4c` | all rows, canonical IDs, source IDs, BFS shortest paths and Executor labels checked |
 | Dev | 82 | 2,517 | `7c3f490b65e21b005fdde4b2d70c1d74dd1db655b065d505c5ce1be28db2f20f` | same row-level checks as Train |
-| Held-out | 163 | 4,989 in Manifest | `2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89` | Manifest and split isolation checked; full protected JSONL is absent from this checkout, so its rows and payload hash are **UNVERIFIED** here |
+| Held-out | 163 | 4,989 | `2f5c39dbd97ef4a1f6b043ad7ccb8e6c884bf80c374b99bf5e6dc001a02cdc89` | Full payload found in authorized local project checkout and audited read-only; all rows, BFS shortest plans, Executor labels, source provenance and environment IDs checked |
 
 Train/Dev/Held-out environment sets are disjoint according to the split manifests. The formal ID/OOD result inputs have 162 rows each, the same 162 `base_sample_id` and `environment_id` pairs, and their environments are contained in the Held-out manifest and disjoint from Train/Dev. The 511-entry `excluded_manifest.json` was checked against the pinned PPNL conversion issue positions; every excluded entry has a unique `source_file`/`source_index` pair.
 
-The audit recomputed all 25 present derived artifact hashes in the frozen Manifest. The one absent artifact is the protected full Held-out payload described above. The locked v4 budget is 4,000 Train examples total (2,000 Generation + 1,000 Verification + 1,000 Repair) and 200 Dev total (100 + 50 + 50).
+The audit recomputed all 26 derived artifact hashes in the frozen Manifest, reading the protected Held-out file from its authorized checkout without copying it. The locked v4 budget is 4,000 Train examples total (2,000 Generation + 1,000 Verification + 1,000 Repair) and 200 Dev total (100 + 50 + 50).
 
-Machine-readable report: [`member_a_engineering_closeout_audit_20261205.json`](../results/member_a_engineering_closeout_audit_20261205.json). Its status is `PASS_WITH_UNVERIFIED_ITEMS`, because the full Held-out payload was not available for this audit.
+Machine-readable report: [`member_a_engineering_closeout_audit_20261205.json`](../results/member_a_engineering_closeout_audit_20261205.json). Full data audit status is `PASS`.
 
 ## 3. Executor and data protocol audit
 
@@ -82,6 +82,6 @@ The paired analysis reads existing V9 and Trace records and writes only its new 
 
 ## 8. Validation record
 
-On Python 3.12, the complete repository test suite passed: **174 passed**. The new paired-analysis, Executor compatibility, and closeout-audit tests are included in this run. `scripts/analyze_frozen_text_v9_repair_v4_pairs.py`, `scripts/audit_member_a_closeout.py`, `scripts/audit_final_pipeline_results.py`, `scripts/audit_ppnl.py` (writing only to `/tmp`), and `scripts/audit_checkpoint_lfs.py` (writing only to `/tmp`) completed successfully. The closeout audit status remains `PASS_WITH_UNVERIFIED_ITEMS` solely because the protected full Held-out payload is absent from this checkout.
+On Python 3.12, the prior A-closeout run passed **174 tests**. In this final branch, the full-data closeout audit also passed after reading the authorized Held-out copy directly; the file was not copied or modified. The paired-analysis, formal V4, PPNL source and checkpoint LFS audits remain as recorded below. The complete final-branch test and CI results are recorded in [`PROJECT6_ENGINEERING_FINAL_ACCEPTANCE.md`](PROJECT6_ENGINEERING_FINAL_ACCEPTANCE.md).
 
 `python -m compileall -q src scripts tests` passed. The JSON/YAML parser checked 226 repository files (120 JSON, 101 JSONL, 4 YAML, 1 YML); 47 local links in the three changed Markdown files resolved, with 0 missing. The legacy shared-data audit did not pass: it stopped with `Held-out local artifact missing or differs from freeze hash`, the same known unavailable payload. The frozen-data audit CLI was deliberately not run because it writes/replaces frozen audit outputs. `git diff --check` is run again over the exact staged change set before commit.
