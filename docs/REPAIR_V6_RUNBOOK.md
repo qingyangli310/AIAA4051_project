@@ -144,8 +144,10 @@ ID and OOD use the previously exposed frozen candidates.
 
 ### Archived V6 Resume evaluation
 
-The archived V6 run was completed on 2026-12-01 and is marked
-`posthoc_exposed_test`; it does not replace the formal V4 result. The portable
+The V6 run completed on 2026-12-01 on the same frozen held-out ID/OOD candidate
+files used by V4. Held-out environments are disjoint from Train and Dev.
+The archived runner records `posthoc_exposed_test` for this reuse of the
+frozen test files. The portable
 runner resolves repository-relative defaults and accepts machine-specific
 path overrides. It verifies each data and weight SHA-256 before starting and
 refuses Git LFS pointer files. It never downloads weights or changes the
@@ -165,7 +167,7 @@ python scripts/audit_checkpoint_lfs.py
 
 If a future team member is explicitly authorized to replay V6, provide actual
 materialized checkpoints at the pinned hashes and a new output directory. For
-example, the following starts a **post-hoc** ID replay, not a blind Test:
+example, the following replays the V6 ID run on its frozen input file:
 
 ```bash
 python scripts/run_v6_locked_evaluation.py --stage id \

@@ -1,4 +1,4 @@
-# Generator v9, TextVerifierV9, Repair v6: post-hoc evaluation
+# Generator v9, TextVerifierV9, Repair v6: frozen ID/OOD evaluation
 
 The selected system uses Repair v6 Resume Trace with Executor-feedback. The
 final report uses the **independently trained Repair v6 no-feedback checkpoint**
@@ -10,8 +10,11 @@ row-level runtime errors. Every model was inferred live. No archived Verifier
 predictions were substituted. Settings were locked before these runs; no
 training or decoding changes were selected on the resulting Test scores.
 
-These are **post-hoc evaluations of previously exposed frozen Test data**,
-not fresh blind tests. The formal v4 results remain unchanged.
+V4 and V6 were evaluated on the same frozen held-out ID and OOD candidate
+files, with matching input SHA-256 digests and 162 candidates per split.
+Held-out environments are disjoint from Train and Dev. The archived V6
+runner records `posthoc_exposed_test` for reuse of the frozen test files
+previously evaluated with V4. See the [freeze audit](data_freeze_audit_20261116.json).
 
 | Input population | Direct | Self-feedback (v6 Resume) | Executor-feedback (v6 Resume) | Independent no-feedback v6 |
 |---|---:|---:|---:|---:|

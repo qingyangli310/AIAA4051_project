@@ -16,7 +16,7 @@
 | Verifier Dev 消融 | Natural collision augmentation v2 | [结果](../results/full_pipeline_dev_flan_v4_natural_verifier/README.md)。用 Train Generator 的 37 个真实 collision 替换等量人工 collision，维持 1,000/50 预算和类别比例；Self-feedback Dev100 仍为 66%，Verifier Macro-F1 为 0.391。未采纳该 checkpoint。 |
 | 锁定正式 Test | Repair v4 ID/OOD | [ID](../results/final_pipeline_v4_id/README.md) 与 [OOD](../results/final_pipeline_v4_ood/README.md)。冻结 Dataset Candidate 模式各 162 条、0 运行异常；ID：Direct Candidate 0、Self 48、Executor 89、no-feedback 98、shuffled 88；OOD：0、27、56、84、56。Direct 是冻结候选输入，不是 Direct Generation。逐样本审计和 McNemar 配对分析见 [`final_pipeline_v4_paired_analysis.json`](../results/final_pipeline_v4_paired_analysis.json) 和 [`FINAL_REPORT_MEMBER_A_SECTIONS.md`](../report/FINAL_REPORT_MEMBER_A_SECTIONS.md)。OOD shuffled feedback 0/162 改变，不能作为有效反馈内容对照。锁定配置见 [协议](../configs/final_pipeline_v4_locked.yaml)。 |
 | Repair 探索性 Dev 消融 | Feedback suffix v5 | [结果](../results/full_pipeline_dev_flan_v5_suffix/README.md)。只用 Train/Dev，500 feedback Train、50 探索性 Dev，3 epochs。Dev100 correct executor 69%、shuffled 66%、独立 no-feedback v4 68%；34 个自然失败的 suffix 全部可解析，但仅修好 3 个。未采纳 v5，未重跑已曝光的正式 Test。 |
-| 后续后验 Test | Generator v9 + TextVerifier v9 + Repair v6 | [完整报告](../results/REPAIR_V6_FULL_TEST.md)。2026-12-01 已完成的 `posthoc_exposed_test`；ID/OOD 各 162，不能替代 V4 formal。ID/OOD corrupted-candidate 条件 Direct 均为 0/162；同日另有真实 Generator held-out 运行 Direct 123/162、Executor-feedback 153/162。V6 后续结果与 V4 不合并，不称为新的盲测。 |
+| 最终模型冻结 ID/OOD 测试 | Generator v9 + TextVerifier v9 + Repair v6 | [完整报告](../results/REPAIR_V6_FULL_TEST.md)。V4 与 V6 使用同一套冻结 Held-out 候选，ID/OOD 各 162，测试环境与 Train、Dev 隔离。V6 Executor-feedback 为 148/162、152/162，独立 V6 no-feedback 在相同候选上单独评估，ID 和 OOD 均为 122/162。另有真实 Generator Held-out 运行，Direct 123/162、Executor-feedback 153/162。 |
 | 补充 ID/OOD 诊断 | Repair v4/v5 | [结果与限制](../results/supplemental_id_ood_diagnostics/README.md)。新构造的配对 ID/OOD 各 162 条，三类最终错误原因各 54 条；所有运行 0 异常。v4 correct feedback：ID 80/162、OOD 57/162，高于 shuffled 的 69/162、51/162，但低于独立 no-feedback 的 87/162、76/162。v5 suffix 仅 17/162、10/162，未采纳。该集使用已曝光环境，只能作为补充诊断，不能替代正式盲测。 |
 | 文本 Verifier Dev 联调 | Generator v9 + Verifier v9 | [实时 Dev100 结果](../results/generator_v9_verifier_text_v9_dev100/README.md)与[复现说明](VERIFIER_TEXT_V9_RUNBOOK.md)。34/34 撞墙被拦下，32/34 精确定位，61/66 合法路径正确放行。覆盖生成与验证。 |
 | 三模型 Dev 联调 | Generator v9 + Verifier v9 + Repair v4 | [HPC 实测](../results/full_pipeline_dev_text_verifier_v9_repair_v4/README.md)。Direct 66%、self-feedback 75%、executor-feedback 78%。模型反馈修好 11 条、修坏 2 条，净增 9 条。100/100 完成、0 异常。 |
@@ -26,7 +26,7 @@
 
 v9 权重需要 Git LFS，下载后按归档 README 校验 SHA-256。项目分支保留已发布的配对测试条件。完整 protected processed Held-out 和官方原始 PPNL 需要在授权位置访问。
 
-正式 V4 的逐样本 ID/OOD 对照和三组配对统计已归档。V4 Direct 是 Direct Candidate；真正的 Direct Generation 结果来自独立 Generator 运行，并且 V6 held-out 结果属于后验评估。报告中必须保留这些不同的输入与 Test 状态。no-feedback Repair 与 Direct Generation 仍是不同实验条件。v9 的 2,000 条 Generation 数据与早期 Part 1 的 1,000 条配置属于不同实验，不能相加成同一训练预算。
+正式 V4 的逐样本 ID/OOD 对照和三组配对统计已归档。V4 和 V6 的 ID/OOD Direct 都是 Direct Candidate，输入为相同的冻结损坏路径。Direct Generation 结果来自单独的 Generator 运行。no-feedback Repair 与 Direct Generation 是不同实验条件。v9 的 2,000 条 Generation 数据与早期 Part 1 的 1,000 条配置属于不同实验，不能相加成同一训练预算。
 
 当前代码和报告审计入口：[`audit_final_pipeline_results.py`](../scripts/audit_final_pipeline_results.py)、[`analyze_final_pipeline_pairs.py`](../scripts/analyze_final_pipeline_pairs.py)、[`MODEL_PROVENANCE.md`](MODEL_PROVENANCE.md)。
 

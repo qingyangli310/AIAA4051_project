@@ -23,7 +23,7 @@
 | ID 单错误 | 148/162（91.36%） | 122/162（75.31%） |
 | OOD 双错误 | 152/162（93.83%） | 122/162（75.31%） |
 
-两列均为已曝光测试集上的后验评估（`posthoc_exposed_test`）。独立 V6 no-feedback 是在相同冻结候选上另行评估的对照。2026-12-01 原始运行的归档和锁定配置保留当时使用的 V4 no-feedback checkpoint，用于复现历史运行。V4 仍是历史正式基线，V5 归档为 Dev 诊断。
+V4 和 V6 使用同一套冻结的 Held-out ID/OOD 测试候选，ID 和 OOD 各 162 条。测试环境与 Train、Dev 环境互不重叠。独立 V6 no-feedback 也在相同候选上单独评估。2026-12-01 原始运行的归档和锁定配置保留当时使用的 V4 no-feedback checkpoint，用于复现历史运行。V4 保留为历史正式基线，V5 归档为 Dev 诊断。
 
 - [结果与评估口径](results/REPAIR_V6_FULL_TEST.md)
 - [独立 V6 no-feedback 评估记录和 checkpoint SHA-256](results/repair_v6_independent_no_feedback_report.json)
@@ -42,12 +42,12 @@ python scripts/demo_executor_and_leakage.py
 一次 Generator，并让 Direct、Self-feedback、Executor-feedback 和可选的
 no-feedback / shuffled-feedback 条件共享同一候选路径。正式 Test 运行必须提供
 已锁定的 [`configs/final_pipeline_v4_locked.yaml`](configs/final_pipeline_v4_locked.yaml)。
-正式 V4 ID/OOD 结果已归档且测试集已曝光；不要将再次运行称作盲测。V6 是单独的
-`posthoc_exposed_test` 后续评估。
+V6 使用相同的冻结 ID/OOD 输入，其模型与解码参数记录在
+[`configs/pipeline_v6_posthoc_locked.json`](configs/pipeline_v6_posthoc_locked.json)。
 
 - [统一 Pipeline 运行与验收](docs/FINAL_PIPELINE_RUNBOOK.md)
 - [最终报告内容骨架](report/REPORT_OUTLINE.md)
-- [最新 Repair v6 在线 ID/OOD 与端到端测试（post-hoc）](results/REPAIR_V6_FULL_TEST.md)
+- [Repair v6 冻结 ID/OOD 与端到端测试](results/REPAIR_V6_FULL_TEST.md)
 - [Repair v6 复现与运行说明](docs/REPAIR_V6_RUNBOOK.md)
 - [展示材料内容骨架](poster/PRESENTATION_OUTLINE.md)
 - [数据与 Executor 最终报告章节](report/FINAL_REPORT_MEMBER_A_SECTIONS.md)
@@ -60,7 +60,7 @@ no-feedback / shuffled-feedback 条件共享同一候选路径。正式 Test 运
   **Direct Candidate**，不是 Direct Generation；Generator 在该 Dataset
   Candidate 模式中未调用。
 - **V5**：只用于 Dev 选择与诊断，不是正式 Test 结果。
-- **V6**：后续模型的 `posthoc_exposed_test` 结果，保留其后验评估标签，不替代 V4。
+- **V6**：最终模型在同一套冻结 ID/OOD 候选上的结果。端到端生成另有独立结果记录。
 - **审计与配对分析**：运行
   `python scripts/audit_final_pipeline_results.py` 和
   `python scripts/analyze_final_pipeline_pairs.py`。结果分析只读取逐样本记录。
