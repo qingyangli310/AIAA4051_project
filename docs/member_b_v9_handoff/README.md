@@ -22,6 +22,17 @@ sha256sum -c docs/member_b_v9_handoff/SHA256SUMS
 - Generator 训练了 3 轮、750 步，使用 Train2000 和 Dev100。[训练报告](../../results/generation_trace_v9/run_report.json) · [结构化训练日志](../../results/generation_trace_v9/train_log.json) · [Slurm 输出](logs/gen_trace_853633.out) · [Slurm stderr](logs/gen_trace_853633.err)
 - Verifier 动作模型使用 Train1000 和 Dev50，总共训练 3 轮，第 2 轮入选。训练与 Dev 的数据 SHA-256 与 Slurm 输出一致。[训练报告](../../results/generator_v9_verifier_text_v9_dev100/movement_training_report.json) · [Slurm 输出](logs/verify_text_909760.out) · [Slurm stderr（空文件）](logs/verify_text_909760.err)
 
+### TextVerifierV9 训练复现缺项
+
+作业 `909760` 实际读取的以下原件尚未在仓库历史、现有远端分支或本次交接包中找到，因此当前只能核验训练报告和作业日志，不能从仓库完整重建 `obstacle_pairs_v5` 训练集：
+
+- Train1000 `verification_train.jsonl`，预期 SHA-256 为 `5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd`；
+- Dev50 `verification_dev.jsonl`，预期 SHA-256 为 `24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e`；
+- `obstacle_pairs_v5` 的原始构建脚本；
+- 150 对样本的 ID 映射（训练报告记录其中 110 对来自 `v9_train_mined`、40 对来自 `controlled_counterexample`）。
+
+找到原件后必须先逐项核验上述数据哈希及训练报告中的 150 对统计，再按团队的数据发布规则接入。不要用仓库内历史 A 版 Verification、`verification_trace_v1` 或其他同名 JSONL 替代；若内容包含受保护样本，应继续留在授权存储，只在仓库记录受控位置、清单和哈希。
+
 ## Flan-T5-base 选型
 
 历史架构对照把 Flan-T5 设为 base 规格，以便和普通 T5-base 做同规模档位的比较。原 Train2000 / Dev20 对照记录为 Flan-T5-base `7/20`。同设置下普通 T5-base 和 T5-small 的实跑报告未找到，因此可核验的架构对照记录限于该 Flan 结果。最终 Generator v9 从锁定的 Flan-T5-base 快照初始化，使用 Dev 选出的第 3 轮 checkpoint。它在另一套 Dev100 上的本地路径诊断为 `66/100`。[Generator v9 归档](../../artifacts/generation_trace_v9/README.md) · [Flan-T5-base 快照清单](../../external/flan-t5-base/model_manifest.json)
