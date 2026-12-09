@@ -1,5 +1,8 @@
 # AIAA4051 Project 6 — Grid path planning with feedback
 
+工程交付入口：[最终验收](docs/FINAL_ACCEPTANCE_REPORT.md)、[整合审计](docs/FINAL_INTEGRATION_AUDIT.md)、[分支迁移](docs/FINAL_BRANCH_MIGRATION_REPORT.md)。历史锁定四条件里使用独立 V4 no-feedback。另行训练的 V6 独立模型有单独摘要，不能用于替换归档条件。
+
+
 ## Recommended post-hoc system (2026-12-06)
 
 The repository's recommended current model lineup is Generator v9 + Text

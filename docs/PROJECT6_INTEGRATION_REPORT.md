@@ -1,5 +1,8 @@
 # Project 6 整合报告（历史整合快照）
 
+2026-12-09 的分支核对和迁移记录见 [最终分支迁移](FINAL_BRANCH_MIGRATION_REPORT.md) 和 [最终验收](FINAL_ACCEPTANCE_REPORT.md)。本文保留早期整合证据。
+
+
 本文记录最初跨成员代码整合时的状态。文中“待运行”“尚未接通”等内容是
 当时状态，不代表当前仓库进度；当前正式结果、V5 Dev 和 V6 后验结果以
 [实验索引](PROJECT6_EXPERIMENT_INDEX.md)、[最终 Pipeline 运行指南](FINAL_PIPELINE_RUNBOOK.md)

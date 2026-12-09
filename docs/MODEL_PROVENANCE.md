@@ -1,5 +1,8 @@
 # Model, checkpoint, data, and hardware provenance
 
+本次整合后 Flan-T5-base 权重路径已有匹配的 LFS 指针及 tokenizer。当前七项权重审计中六项为匹配指针，实际可加载文件仍为零。B 的 909760 输入缺项见 [B 交接](member_b_v9_handoff/README.md)，C 的独立 V6 baseline 证据见 [整合审计](FINAL_INTEGRATION_AUDIT.md)。
+
+
 The rows below distinguish the formal V4 model lineup from the later V6
 post-hoc run. They summarize repository records; they do not imply that the
 weights are available in this checkout.

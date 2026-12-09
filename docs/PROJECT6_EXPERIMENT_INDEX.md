@@ -1,5 +1,8 @@
 # 实验进度与版本索引
 
+[最终整合审计](FINAL_INTEGRATION_AUDIT.md)记录三组 V6 逐样本审计，以及单独归档的 V6 no-feedback 摘要和缺失证据。
+
+
 | 分类 | 版本 | 证据与适用范围 |
 |---|---|---|
 | 数据冻结 | A `3d5f188` | [冻结 Manifest](../data/manifests/frozen_dataset_20261116.json)、[审计](../results/data_freeze_audit_20261116.json)、[Train/Dev 交接](MEMBER_A_20261117_DATA_HANDOFF.md)。162 个 ID/OOD 配对，1 条异常。 |

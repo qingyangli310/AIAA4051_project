@@ -1,5 +1,8 @@
 # 最终 Pipeline 运行与验收
 
+当前推荐组合使用 Generator v9、Text Verifier v9 和 Resume Trace Repair v6。[V6 运行指南](REPAIR_V6_RUNBOOK.md)包含 Executor-only 的真实 Dev 路径。符号验收使用下方 Dev 命令或 `python examples/dataset_candidate_mode.py`。V4 保留历史正式结果。V6 的只读复算入口为 `python scripts/audit_v6_archived_records.py`，该脚本只更新派生审计输出。
+
+
 ## 当前冻结状态
 
 V4 的 ID/OOD 正式运行已完成，逐样本结果分别位于

@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/miles/NLP_Project/AIAA4051_project6_final_merge
+collected 175 items
+
+tests/test_dataset_candidate_mode.py ..................................  [ 19%]
+tests/test_double_corruption_provenance.py .                             [ 20%]
+tests/test_environment_id.py ..                                          [ 21%]
+tests/test_evaluation_metrics.py ..........                              [ 26%]
+tests/test_executor.py ........                                          [ 31%]
+tests/test_executor_compatibility.py .                                   [ 32%]
+tests/test_final_pipeline_audit.py ....                                  [ 34%]
+tests/test_flan_model_registry.py .                                      [ 34%]
+tests/test_frozen_data_audit.py ..                                       [ 36%]
+tests/test_frozen_text_v9_pairs.py ..                                    [ 37%]
+tests/test_high_quality_repair_data.py ..                                [ 38%]
+tests/test_high_quality_repair_data_v2.py ...                            [ 40%]
+tests/test_high_quality_verification_data.py ...                         [ 41%]
+tests/test_id_ood_pairing.py ..                                          [ 42%]
+tests/test_load_ppnl.py ...........                                      [ 49%]
+tests/test_member_a_closeout_audit.py ..                                 [ 50%]
+tests/test_model_adapters.py .......                                     [ 54%]
+tests/test_paired_conditions.py ...                                      [ 56%]
+tests/test_part1.py ..........                                           [ 61%]
+tests/test_pipeline_smoke.py ...............                             [ 70%]
+tests/test_project6_data.py .....                                        [ 73%]
+tests/test_protocol.py ...                                               [ 74%]
+tests/test_repair_dataset.py ......                                      [ 78%]
+tests/test_repair_evaluation_adapter.py ..                               [ 79%]
+tests/test_repair_resume.py ......                                       [ 82%]
+tests/test_repair_v3.py .....                                            [ 85%]
+tests/test_shortest_paths.py .                                           [ 86%]
+tests/test_single_error_generation.py ..                                 [ 87%]
+tests/test_smoke_integration.py ...                                      [ 89%]
+tests/test_split_leakage.py .                                            [ 89%]
+tests/test_state_tracking_verification_data.py ..                        [ 90%]
+tests/test_trace_verification_data.py ..                                 [ 92%]
+tests/test_v6_locked_runner.py ............                              [ 98%]
+tests/test_verifier_classifier.py ..                                     [100%]
+
+============================= 175 passed in 4.32s ==============================
