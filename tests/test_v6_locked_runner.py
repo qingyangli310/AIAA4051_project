@@ -8,15 +8,36 @@ import pytest
 
 from scripts.run_v6_locked_evaluation import (
     ROOT,
+    main,
     resolve_path,
     validate_locked_config,
     verify_checkpoint,
     verify_file_hash,
 )
 from scripts.audit_checkpoint_lfs import audit as audit_lfs
+from scripts import run_v6_locked_evaluation
 
 
 CONFIG_PATH = ROOT / "configs/pipeline_v6_posthoc_locked.json"
+
+
+def test_executor_smoke_only_verifies_selected_model_weights(monkeypatch, tmp_path):
+    verified = []
+    commands = []
+    monkeypatch.setattr(run_v6_locked_evaluation, "verify_checkpoint",
+                        lambda path, digest, label, **kwargs: verified.append(label))
+    monkeypatch.setattr(run_v6_locked_evaluation.subprocess, "run",
+                        lambda command, **kwargs: commands.append(command))
+
+    assert main(["--stage", "smoke", "--executor-only", "--output-root", str(tmp_path)]) == 0
+
+    assert verified == ["generation checkpoint", "verification checkpoint",
+                        "repair checkpoint", "Flan-T5 base checkpoint"]
+    command, = commands
+    assert command[command.index("--conditions") + 1:command.index("--device")] == ["executor_feedback"]
+    assert "--no-feedback-repair-checkpoint" not in command
+    assert command[command.index("--limit") + 1] == "3"
+    assert "--confirm-frozen-test" not in command
 
 
 def test_v6_locked_config_preserves_protocol_and_uses_portable_paths():

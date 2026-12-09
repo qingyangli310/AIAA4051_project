@@ -1,0 +1,79 @@
+{
+  "total": 3,
+  "counts": {
+    "generator_parse_success": 3,
+    "generator_parse_failure": 0,
+    "generator_goal_success": 2,
+    "accepted_legal": 2,
+    "accepted_illegal": 0,
+    "rejected_legal": 0,
+    "rejected_illegal": 1,
+    "verifier_unresolved": 0,
+    "generator_raw_matches_archive": 3,
+    "generator_action_matches_archive": 3,
+    "verifier_output_matches_archive_on_same_candidate": 3
+  },
+  "verification": {
+    "task": "verification",
+    "examples": 3,
+    "parse_rate": 1.0,
+    "exact_match_rate": 1.0,
+    "error_reason_accuracy": 1.0,
+    "unique_predictions": 2,
+    "most_common_predictions": [
+      [
+        "valid",
+        2
+      ],
+      [
+        "invalid | step=2 | reason=obstacle_collision",
+        1
+      ]
+    ],
+    "most_common_share": 0.6666666666666666,
+    "metrics": {
+      "examples": 3,
+      "success_rate": 0.0,
+      "feasibility": 1.0,
+      "verification_macro_f1": 1.0,
+      "first_error_accuracy": 1.0,
+      "repair_success_rate": null,
+      "end_to_end_success_rate": 0.0,
+      "mean_optimality": null,
+      "counts": {
+        "success": [
+          0,
+          3
+        ],
+        "feasible": [
+          3,
+          3
+        ],
+        "repair_success": [
+          0,
+          0
+        ],
+        "optimality_scored": 0,
+        "verification_scored": 3
+      }
+    }
+  },
+  "exact_feedback_per_reason": {
+    "obstacle_collision": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "mode": "live_inference",
+  "dataset_sha256": "3d143c9e07f1d680f7ae343c174f43dbaee4de1cb88670b5a5b7fd62fb047d82",
+  "protocol": {
+    "generator_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+    "base_flan_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+    "movement_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+    "movement_head_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+    "coordinate_threshold": -0.2637810707092285,
+    "max_new_tokens": 128,
+    "num_beams": 1,
+    "do_sample": false
+  }
+}

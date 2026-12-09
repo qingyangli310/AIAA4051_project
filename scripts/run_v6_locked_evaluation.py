@@ -176,8 +176,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verifier-base-checkpoint", type=Path)
     parser.add_argument("--repair-checkpoint", type=Path)
     parser.add_argument("--no-feedback-repair-checkpoint", type=Path)
+    parser.add_argument(
+        "--executor-only", action="store_true",
+        help="Run the selected Executor-feedback branch without historical baselines.",
+    )
     parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args(argv)
+    if args.executor_only and args.no_feedback_repair_checkpoint is not None:
+        parser.error("--no-feedback-repair-checkpoint is only used by the archived comparison")
 
     config_path = resolve_path(args.config)
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -218,18 +224,27 @@ def main(argv: list[str] | None = None) -> int:
         config["text_verifier_v9"]["base_flan_sha256"],
         "Flan-T5 base checkpoint",
     )
-    no_feedback_spec = config["no_feedback_repair"]
-    no_feedback_checkpoint = _path_override(
-        args.no_feedback_repair_checkpoint, no_feedback_spec["checkpoint"]
-    )
-    verify_checkpoint(
-        no_feedback_checkpoint,
-        no_feedback_spec["checkpoint_sha256"],
-        "no-feedback Repair checkpoint",
-    )
+    baseline_args = []
+    conditions = ["executor_feedback"] if args.executor_only else config["conditions"]
+    if "no_feedback" in conditions:
+        no_feedback_spec = config["no_feedback_repair"]
+        no_feedback_checkpoint = _path_override(
+            args.no_feedback_repair_checkpoint, no_feedback_spec["checkpoint"]
+        )
+        verify_checkpoint(
+            no_feedback_checkpoint,
+            no_feedback_spec["checkpoint_sha256"],
+            "no-feedback Repair checkpoint",
+        )
+        baseline_args = [
+            "--no-feedback-repair-checkpoint", str(no_feedback_checkpoint),
+            "--no-feedback-repair-output-format", no_feedback_spec["output_format"],
+            "--no-feedback-repair-prompt-protocol", no_feedback_spec["prompt_protocol"],
+        ]
 
     output_root = resolve_path(args.output_root)
-    output = output_root / f"pipeline_v6_live_{stage}"
+    variant = "executor" if args.executor_only else "live"
+    output = output_root / f"pipeline_v6_{variant}_{stage}"
     if output.exists():
         raise FileExistsError(f"refusing to overwrite existing output: {output}")
     protocol_config = config_path
@@ -265,14 +280,9 @@ def main(argv: list[str] | None = None) -> int:
         str(config["decoding"]["verifier_max_new_tokens"]),
         "--repair-max-new-tokens",
         str(config["decoding"]["repair_max_new_tokens"]),
-        "--no-feedback-repair-checkpoint",
-        str(no_feedback_checkpoint),
-        "--no-feedback-repair-output-format",
-        no_feedback_spec["output_format"],
-        "--no-feedback-repair-prompt-protocol",
-        no_feedback_spec["prompt_protocol"],
+        *baseline_args,
         "--conditions",
-        *config["conditions"],
+        *conditions,
         "--device",
         args.device,
     ]

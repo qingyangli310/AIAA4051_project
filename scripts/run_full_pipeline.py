@@ -30,7 +30,7 @@ from src.model_adapters import (
     Seq2SeqVerifierAdapter,
     TransformersTextGenerator,
 )
-from src.part1.baselines import BFSGenerator, BFSRepairer, ExecutorVerifier
+from src.part1.baselines import BFSGenerator, BFSRepairer, ExecutorVerifier, shortest_path
 from src.pipeline import run_pipeline_comparison_batch
 from src.protocol import load_protocol, validate_protocol
 from src.smoke_integration import RealExecutorAdapter
@@ -383,6 +383,13 @@ def main() -> int:
         candidate_source=args.candidate_source,
     )
     elapsed = time.perf_counter() - started
+    if args.candidate_source == "dataset":
+        for record in records:
+            if record["status"] == "ok" and record["optimal_length"] is None:
+                # Frozen Repair rows can omit the optimality denominator.
+                reference = shortest_path(record["grid"])
+                if reference is not None:
+                    record["optimal_length"] = len(reference)
     report = {
         "status": "complete",
         "scope": args.split,
