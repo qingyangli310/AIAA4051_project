@@ -29,6 +29,25 @@ def digest(path):
 def audit(root=ROOT):
     frozen = json.loads((root / "data/manifests/frozen_dataset_20261116.json").read_text())
     part1 = json.loads((root / "data/part1/manifest.json").read_text())
+    require(frozen["freeze_id"] == "project6-6x6-seed42-20261116"
+            and frozen["seed"] == 42, "unexpected frozen dataset identity")
+    split_manifests = {
+        split: json.loads((root / f"data/manifests/{split}.json").read_text())
+        for split in ("train", "dev", "heldout_test")
+    }
+    split_environments = {
+        split: set(manifest["environment_ids"])
+        for split, manifest in split_manifests.items()
+    }
+    for split, manifest in split_manifests.items():
+        require(len(split_environments[split]) == manifest["environment_count"],
+                f"{split}: environment manifest count")
+    require(not (split_environments["train"] & split_environments["dev"]),
+            "Train/Dev environment leakage")
+    require(not (split_environments["train"] & split_environments["heldout_test"]),
+            "Train/Held-out environment leakage")
+    require(not (split_environments["dev"] & split_environments["heldout_test"]),
+            "Dev/Held-out environment leakage")
     results, summaries, pairs = {}, {}, {}
     for split, condition in (("id", "id_single_error"), ("ood", "ood_double_error")):
         folder = root / f"results/final_pipeline_v4_{split}"
@@ -45,8 +64,10 @@ def audit(root=ROOT):
         upstream = f"data/samples/nov15_paired/{condition}.jsonl"
         require(digest(root / upstream) == frozen["derived_file_sha256"][upstream],
                 f"{split}: frozen input hash")
-        require(all(r["split"] == "test" and r["condition"] == condition
-                    for r in load_jsonl(root / path)), f"{split}: mixed input scopes")
+        input_rows = load_jsonl(root / path)
+        require(len(input_rows) == 162
+                and all(r["split"] == "test" and r["condition"] == condition
+                        for r in input_rows), f"{split}: mixed input scopes")
         source = load_candidate_records(root / path, condition=condition)
         origin = {r["sample_id"]: r for r in load_candidate_records(root / upstream, condition=condition)}
         by_id = {r["sample_id"]: r for r in source}
@@ -93,9 +114,23 @@ def audit(root=ROOT):
             require(differs == shuffled["feedback_content_changed"], f"{sid}: shuffle flag")
             changed += differs
         require(len(pairs[split]) == 162, f"{split}: duplicate base_sample_id")
+        test_environments = {row["environment_id"] for row in rows}
+        require(not (test_environments & split_environments["train"]),
+                f"{split}: Train/test environment leakage")
+        require(not (test_environments & split_environments["dev"]),
+                f"{split}: Dev/test environment leakage")
+        require(test_environments <= split_environments["heldout_test"],
+                f"{split}: candidate environment missing from Held-out manifest")
         results[split] = rows
         summaries[split] = {"rows": len(rows), "run_errors": 0,
-                            "parse_failures": dict(failures), "shuffle_changed": changed}
+                            "unique_sample_ids": len({r["sample_id"] for r in rows}),
+                            "unique_base_sample_ids": len({r["base_sample_id"] for r in rows}),
+                            "environment_ids": len(test_environments),
+                            "input_sha256": report["data_sha256"],
+                            "parse_failures": dict(sorted(failures.items())),
+                            "shuffle_changed": changed,
+                            "supplemental_diagnostics_included": False,
+                            "direct_condition": "frozen dataset candidate; not Direct Generation"}
     require(pairs["id"] == pairs["ood"], "ID/OOD source grids or pairing differ")
     pair_path = "data/samples/nov15_paired/pair_manifest.jsonl"
     require(digest(root / pair_path) == frozen["derived_file_sha256"][pair_path],
@@ -110,6 +145,13 @@ def audit(root=ROOT):
             require(pair[f"{split}_sample_id"] == row["sample_id"]
                     and pair["environment_id"] == row["environment_id"],
                     "record differs from frozen pair manifest")
+    summaries["environment_isolation"] = {
+        "train_environments": len(split_environments["train"]),
+        "dev_environments": len(split_environments["dev"]),
+        "heldout_environments": len(split_environments["heldout_test"]),
+        "id_ood_environment_sets_equal": True,
+        "test_disjoint_from_train_dev": True,
+    }
     return results, summaries
 
 
