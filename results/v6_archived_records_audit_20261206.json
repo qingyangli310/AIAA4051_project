@@ -4,13 +4,14 @@
   "evaluation_status": "posthoc_exposed_test",
   "groups": {
     "generation": {
+      "bfs_optimal_lengths_verified": 162,
       "candidate_executor_labels_recomputed_rows": 162,
       "candidate_sha256_recomputed_rows": 162,
       "condition_success_metrics": {
         "direct": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.9872241579558653,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 123,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -22,7 +23,7 @@
         "executor_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.9708782502900148,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 153,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -34,7 +35,7 @@
         "no_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.9872241579558653,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 123,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -46,7 +47,7 @@
         "self_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.9655161920468042,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 147,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -62,23 +63,26 @@
       "path": "results/pipeline_v6_live_generation/records.jsonl",
       "report_path": "results/pipeline_v6_live_generation/report.json",
       "report_scope": "posthoc_exposed_test",
+      "report_summary_recomputed_and_matched": true,
       "rows": 162,
-      "status": "passed_with_metric_scope_limits",
+      "status": "passed",
       "unique_base_sample_ids": 162,
       "unique_example_ids": 162,
       "unique_sample_ids": null,
-      "unverified_metrics": [
-        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      "unverified": [
+        "Archived execution environment and elapsed time were not replayed.",
+        "Generator and Repair weight bytes used by the archived runs were not verified from the recorded checkpoint paths."
       ]
     },
     "id": {
+      "bfs_optimal_lengths_verified": 162,
       "candidate_executor_labels_recomputed_rows": 162,
       "candidate_sha256_recomputed_rows": 162,
       "condition_success_metrics": {
         "direct": {
           "denominator_reported": 162,
           "mean_optimality_reported": null,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 0,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -90,7 +94,7 @@
         "executor_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.8248917748917745,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 148,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -102,7 +106,7 @@
         "no_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.961345966958212,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 98,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -114,7 +118,7 @@
         "self_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.8164086912288346,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 139,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -130,23 +134,26 @@
       "path": "results/pipeline_v6_live_id/records.jsonl",
       "report_path": "results/pipeline_v6_live_id/report.json",
       "report_scope": "posthoc_exposed_test",
+      "report_summary_recomputed_and_matched": true,
       "rows": 162,
-      "status": "passed_with_metric_scope_limits",
+      "status": "passed",
       "unique_base_sample_ids": 162,
       "unique_example_ids": 162,
       "unique_sample_ids": 162,
-      "unverified_metrics": [
-        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      "unverified": [
+        "Archived execution environment and elapsed time were not replayed.",
+        "Generator and Repair weight bytes used by the archived runs were not verified from the recorded checkpoint paths."
       ]
     },
     "ood": {
+      "bfs_optimal_lengths_verified": 162,
       "candidate_executor_labels_recomputed_rows": 162,
       "candidate_sha256_recomputed_rows": 162,
       "condition_success_metrics": {
         "direct": {
           "denominator_reported": 162,
           "mean_optimality_reported": null,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 0,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -158,7 +165,7 @@
         "executor_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.5814395765053658,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 152,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -170,7 +177,7 @@
         "no_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.9371882086167802,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 84,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -182,7 +189,7 @@
         "self_feedback": {
           "denominator_reported": 162,
           "mean_optimality_reported": 0.5890264606018031,
-          "optimality_independently_recomputed": false,
+          "optimality_independently_recomputed": true,
           "optimality_rows_reported": 146,
           "success_count_matches": true,
           "success_rate_matches": true,
@@ -198,13 +205,15 @@
       "path": "results/pipeline_v6_live_ood/records.jsonl",
       "report_path": "results/pipeline_v6_live_ood/report.json",
       "report_scope": "posthoc_exposed_test",
+      "report_summary_recomputed_and_matched": true,
       "rows": 162,
-      "status": "passed_with_metric_scope_limits",
+      "status": "passed",
       "unique_base_sample_ids": 162,
       "unique_example_ids": 162,
       "unique_sample_ids": 162,
-      "unverified_metrics": [
-        "feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."
+      "unverified": [
+        "Archived execution environment and elapsed time were not replayed.",
+        "Generator and Repair weight bytes used by the archived runs were not verified from the recorded checkpoint paths."
       ]
     }
   },

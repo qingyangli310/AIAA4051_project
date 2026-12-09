@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from math import isclose
 from pathlib import Path
 import sys
 from typing import Any
@@ -10,6 +11,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from scripts.run_full_pipeline import summarize
+from src.data.build_nov14_dataset import shortest_path
 from src.executor.executor import execute_plan
 
 CONFIG = ROOT / "configs/pipeline_v6_posthoc_locked.json"
@@ -27,6 +30,22 @@ def sha(path: Path) -> str:
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def metrics_match(actual: Any, expected: Any) -> bool:
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(
+            metrics_match(value, expected[key]) for key, value in actual.items()
+        )
+    if isinstance(actual, list):
+        return len(actual) == len(expected) and all(
+            metrics_match(left, right) for left, right in zip(actual, expected)
+        )
+    if isinstance(actual, float):
+        return isclose(actual, expected, rel_tol=0, abs_tol=1e-12)
+    return actual == expected
 
 
 def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
@@ -49,11 +68,28 @@ def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
     if set(report.get("conditions", [])) != set(CONDITIONS):
         raise AssertionError(f"{name}: report conditions differ from locked conditions")
 
+    for key in ("protocol_id", "status", "training_examples", "dev_examples", "test_examples", "epochs"):
+        if report["protocol"].get(key) != config[key]:
+            raise AssertionError(f"{name}: locked protocol mismatch for {key}")
+    for key, value in config["decoding"].items():
+        if key != "repair_output_format" and report["decoding"].get(key) != value:
+            raise AssertionError(f"{name}: locked decoding mismatch for {key}")
+    if report["decoding"].get("no_feedback_repair_prompt_protocol") != config["no_feedback_repair"]["prompt_protocol"]:
+        raise AssertionError(f"{name}: no-feedback prompt protocol mismatch")
+    expected_verifier = {
+        key: config["text_verifier_v9"][key]
+        for key in ("base_flan_sha256", "movement_head_sha256", "coordinate_threshold")
+    }
+    expected_verifier["movement_sha256"] = config["task_models"]["verification"]["checkpoint_sha256"]
+    if any(report["text_verifier_v9"].get(key) != value for key, value in expected_verifier.items()):
+        raise AssertionError(f"{name}: Text Verifier fingerprint mismatch")
+    if not metrics_match(summarize(records, CONDITIONS), report["summary"]):
+        raise AssertionError(f"{name}: recomputed report summary mismatch")
+
     seen_bases: set[str] = set()
     seen_examples: set[str] = set()
     seen_samples: set[str] = set()
     successes = {c: 0 for c in CONDITIONS}
-    successful_lengths = {c: [] for c in CONDITIONS}
     executor_replays = 0
     generator_parse = 0
     for i, row in enumerate(records):
@@ -70,6 +106,9 @@ def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
         grid, plan = row.get("grid"), row.get("candidate_plan")
         if not isinstance(grid, dict) or not isinstance(plan, list):
             raise AssertionError(f"{name}[{i}]: missing grid/candidate plan")
+        shortest = shortest_path(grid)
+        if shortest is None or len(shortest) != row.get("optimal_length"):
+            raise AssertionError(f"{name}[{i}]: optimal length differs from BFS")
         plan_sha = hashlib.sha256(json.dumps(plan, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
         if plan_sha != row.get("candidate_plan_sha256"):
             raise AssertionError(f"{name}[{i}]: candidate_plan_sha256 mismatch")
@@ -91,8 +130,6 @@ def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
                 raise AssertionError(f"{name}[{i}].{condition}: stored terminal result differs from Executor")
             executor_replays += 1
             successes[condition] += actual["success"] is True
-            if actual["success"]:
-                successful_lengths[condition].append(len(final_plan))
 
     metric_checks = {}
     for condition in CONDITIONS:
@@ -110,12 +147,12 @@ def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
             "success_rate_matches": abs(rate - summary["success_rate"]) < 1e-12,
             "mean_optimality_reported": summary["mean_optimality"],
             "optimality_rows_reported": summary["counts"]["optimality_scored"],
-            "optimality_independently_recomputed": False,
+            "optimality_independently_recomputed": True,
         }
         if not metric_checks[condition]["success_count_matches"] or not metric_checks[condition]["success_rate_matches"]:
             raise AssertionError(f"{name}.{condition}: report success metrics mismatch")
     return {
-        "status": "passed_with_metric_scope_limits",
+        "status": "passed",
         "path": relative_dir + "/records.jsonl",
         "report_path": relative_dir + "/report.json",
         "rows": len(records), "unique_base_sample_ids": len(seen_bases),
@@ -128,7 +165,12 @@ def audit_split(name: str, config: dict[str, Any]) -> dict[str, Any]:
         "generator_parse_success_rows": generator_parse if name == "generation" else None,
         "condition_success_metrics": metric_checks,
         "report_scope": "posthoc_exposed_test",
-        "unverified_metrics": ["feasibility, first-error accuracy, parser denominators and mean optimality were not recomputed from the report's original flattened metric rows; only success counts/rates were independently reconstructed here."],
+        "report_summary_recomputed_and_matched": True,
+        "bfs_optimal_lengths_verified": len(records),
+        "unverified": [
+            "Archived execution environment and elapsed time were not replayed.",
+            "Generator and Repair weight bytes used by the archived runs were not verified from the recorded checkpoint paths.",
+        ],
     }
 
 

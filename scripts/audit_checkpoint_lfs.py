@@ -107,6 +107,9 @@ def audit(root: Path = ROOT) -> dict:
     )
     common = common_git_dir(root)
     checkpoint_file = lambda entry: str(Path(entry["checkpoint"]) / "model.safetensors")
+    base_path = Path(config["text_verifier_v9"]["base_checkpoint"])
+    if base_path.suffix != ".safetensors":
+        base_path /= "model.safetensors"
     specs = [
         ("Generator v9 model", checkpoint_file(config["task_models"]["generation"]),
          config["task_models"]["generation"]["checkpoint_sha256"]),
@@ -116,7 +119,7 @@ def audit(root: Path = ROOT) -> dict:
          config["text_verifier_v9"]["movement_head_sha256"]),
         ("Repair v6 model", checkpoint_file(config["task_models"]["repair"]),
          config["task_models"]["repair"]["checkpoint_sha256"]),
-        ("Flan-T5 base model", config["text_verifier_v9"]["base_checkpoint"],
+        ("Flan-T5 base model", str(base_path),
          config["text_verifier_v9"]["base_flan_sha256"]),
         ("V4 no-feedback Repair baseline", checkpoint_file(config["no_feedback_repair"]),
          config["no_feedback_repair"]["checkpoint_sha256"]),
