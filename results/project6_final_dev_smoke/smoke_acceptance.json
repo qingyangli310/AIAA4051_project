@@ -1,0 +1,25 @@
+{
+  "rows": 3,
+  "verifier_calls": 3,
+  "successes": {
+    "direct": 2,
+    "self_feedback": 3,
+    "executor_feedback": 3
+  },
+  "repair_calls": [
+    {
+      "row": 1,
+      "condition": "self_feedback",
+      "candidates": 4,
+      "parse_success": true,
+      "success": true
+    },
+    {
+      "row": 1,
+      "condition": "executor_feedback",
+      "candidates": 4,
+      "parse_success": true,
+      "success": true
+    }
+  ]
+}

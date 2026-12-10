@@ -46,7 +46,7 @@ protocol files.
 
 ## 2026-12-10 Main 权重验收
 
-以 main `162b1be52d3ca13d907e892b1acfb02d004d58ff` 为基线。五项资产的 LFS OID 均与锁定配置及本页记录一致。Movement Head 已下载并物化，经实际字节校验。其余四项只收到部分对象。见[验收状态、完整 SHA 与复现命令](WEIGHT_ACCEPTANCE_20261210.md)。
+以 main `162b1be52d3ca13d907e892b1acfb02d004d58ff` 为基线。五项资产的 LFS OID 均与锁定配置及本页记录一致。Movement Head 已下载并物化，经实际字节校验。其余四项只收到部分对象。后续复验使用保留的部分文件发起 Git LFS Range 续传。本机仍保留四个部分下载。GitHub runner 已物化五项权重并逐项核验实际 SHA-256，三条真实 Dev 样本通过验收。见[验收状态、完整 SHA 与续传证据](WEIGHT_ACCEPTANCE_20261210.md)。
 
 当前反馈主流程使用 Generator v9、Verifier v7 encoder/head、Flan-T5-base 和 Resume Trace Repair v6。锁定的历史对照仍引用独立 V4 no-feedback 权重。单独的 Independent V6 No-feedback 实验保留原始摘要与 checkpoint SHA，属于历史对照证据，当前主流程没有该权重的交付依赖。逐样本输出与实际权重未在本次验收中验证。
 

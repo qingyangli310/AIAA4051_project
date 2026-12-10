@@ -14,8 +14,8 @@ Audit date: 2026-12-06. Baseline: latest fetched `main` at `a2aa86a128f797e2126d
 | V4 formal records | PASS | Existing read-only audit replays candidate plus five conditions for ID/OOD; no run-error rows; Direct is Dataset Candidate, not Direct Generation. Historical formal status retained. |
 | V6 archive/config | PASS | All three summaries recomputed from archived rows, including feasibility, optimality, repair and verifier metrics. BFS references, Executor results and Verifier fingerprints verified. See [final integration audit](FINAL_INTEGRATION_AUDIT.md) for runtime and checkpoint limits. |
 | V9 vs Trace paired analysis | PASS | 162 pairs per split; repaired output paired stats and McNemar archived separately; fixed Repair v4 estimand, post-hoc limitation explicit. |
-| Model assets | PARTIAL | Git LFS 3.8.1 obtained and verified the Movement Head. Four large files remained partial after bounded single-file attempts and a slow parallel retry. [December 10 evidence](WEIGHT_ACCEPTANCE_20261210.md). |
-| Generator/TextVerifier/Repair live E2E | BLOCKED | Four main-pipeline weights were not materialized. New Dev smoke executed zero model rows. December 6 server smoke remains historical evidence. |
+| Model assets | PASS | GitHub runner materialized and hashed all five locked assets. Four local downloads remain partial. [Evidence](WEIGHT_ACCEPTANCE_20261210.md). |
+| Generator/TextVerifier/Repair live E2E | PASS | GitHub CPU runner completed 3 Dev rows, 3 learned Verifier calls and 2 real Repair calls. Direct 2/3, Self-feedback 3/3, Executor-feedback 3/3. Nine terminal results replayed independently. |
 | Main CI | PASS | The integration baseline passed [GitHub Actions run 48203437878](https://github.com/qingyangli310/AIAA4051_project/actions/runs/48203437878). |
 
 ## Version and experiment boundaries
@@ -38,7 +38,7 @@ The ID/OOD Direct values are **Direct Candidate** (the corrupted input path); th
 
 ## Remaining external items
 
-- Obtain/materialize exact pinned LFS/model assets with authorized access, then run a Dev-only E2E smoke test. Do not use exposed ID/OOD to choose settings.
+- Local workstation weights need further transfer for local inference. GitHub runner download and real Dev inference passed.
 - B: identify the exact Trace v1 checkpoint used and training GPU/software versions if available; record the formal approval/history for the baseline-to-Flan pipeline transition.
 - C: supply missing Repair v4 hyperparameters/hardware and V6 training GPU/software versions; confirm no-feedback checkpoint provenance. Existing information is indexed in `docs/MODEL_PROVENANCE.md` and should not be requested again.
 
