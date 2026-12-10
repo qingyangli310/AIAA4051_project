@@ -1,6 +1,6 @@
 # Model, checkpoint, data, and hardware provenance
 
-本次整合后 Flan-T5-base 权重路径已有匹配的 LFS 指针及 tokenizer。当前七项权重审计中六项为匹配指针，实际可加载文件仍为零。B 的 909760 输入缺项见 [B 交接](member_b_v9_handoff/README.md)，C 的独立 V6 baseline 证据见 [整合审计](FINAL_INTEGRATION_AUDIT.md)。
+Flan-T5-base 快照包含匹配的 LFS 指针及 tokenizer。当前获取情况见下方 12 月 10 日验收。B 的 909760 输入缺项见 [B 交接](member_b_v9_handoff/README.md)，C 的独立 V6 baseline 证据见 [整合审计](FINAL_INTEGRATION_AUDIT.md)。
 
 
 The rows below distinguish the formal V4 model lineup from the later V6
@@ -39,25 +39,16 @@ protocol files.
 
 | Role | Checkpoint identity | Training configuration and data | Hardware / availability |
 |---|---|---|---|
-| Generator v9 | Same checkpoint and SHA as the V4 row above. | Same 2,000/100 training and Dev records. | Matching LFS pointer only in this checkout. |
-| TextVerifierV9 / movement v7 | Encoder SHA-256 `70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2`; movement head SHA-256 `73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35`; base Flan-T5 SHA-256 `1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8`. | Train 1,000 / Dev 50; seed 42; 3 epochs; AdamW, lr `2e-4`, batch 4, inverse-square-root label weights, pair loss weight 0.5; selected epoch 2. Train SHA `5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd`; Dev SHA `24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e`. Initialized from Generator v9. | NVIDIA H100 80GB HBM3, PyTorch 2.9.1+cu128, Transformers 4.57.6. Encoder and head are matching LFS pointers only; base model is external and absent locally. |
-| Resume Trace Repair v6 | Flan-T5-base; SHA-256 `aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea`; initialized from Generator v9 SHA `bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9`. | Train 500 / 49 model-evaluated Dev rows (one additional Dev row is terminal and uses no model call); seed 42; 3 epochs; Adafactor, lr `5e-5`, batch 1, accumulation 4, bf16, gradient checkpointing. Train SHA `2969b9e6d82aad8857f021b702e09d62852689cdc612c6114cd703f0f2914415`; Dev SHA `9678792b8e71f12d1de0fd80dcda259439d0cbddc96423dc949d91cf58fbafc9`. | Report records CUDA but not the training GPU model or framework versions. The V6 evaluation report names an A6000 server for inference; that does not establish training hardware. Model file is a matching LFS pointer only. |
+| Generator v9 | Same checkpoint and SHA as the V4 row above. | Same 2,000/100 training and Dev records. | See the December 10 weight acceptance below. |
+| TextVerifierV9 / movement v7 | Encoder SHA-256 `70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2`; movement head SHA-256 `73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35`; base Flan-T5 SHA-256 `1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8`. | Train 1,000 / Dev 50; seed 42; 3 epochs; AdamW, lr `2e-4`, batch 4, inverse-square-root label weights, pair loss weight 0.5; selected epoch 2. Train SHA `5342ace986f44a589e518cd8893febb82b1050e3fb7fc9ab1e4e29b5ec4e1bfd`; Dev SHA `24bdb1f3f4b26849aea5fa61313c3f07774471f09ce22154d9d43165ed45d07e`. Initialized from Generator v9. | NVIDIA H100 80GB HBM3, PyTorch 2.9.1+cu128, Transformers 4.57.6. The movement head was materialized and verified on December 10. Encoder and base downloads remained partial. |
+| Resume Trace Repair v6 | Flan-T5-base; SHA-256 `aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea`; initialized from Generator v9 SHA `bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9`. | Train 500 / 49 model-evaluated Dev rows (one additional Dev row is terminal and uses no model call); seed 42; 3 epochs; Adafactor, lr `5e-5`, batch 1, accumulation 4, bf16, gradient checkpointing. Train SHA `2969b9e6d82aad8857f021b702e09d62852689cdc612c6114cd703f0f2914415`; Dev SHA `9678792b8e71f12d1de0fd80dcda259439d0cbddc96423dc949d91cf58fbafc9`. | Report records CUDA but not the training GPU model or framework versions. The V6 evaluation report names an A6000 server for inference; that does not establish training hardware. The December 10 download remained partial. |
 | Independent no-feedback Repair v4 | Same v4 baseline SHA and training data as above. | Separate baseline preserves its original no-feedback prompt. | External checkpoint absent locally. |
 
-## Verification state in this checkout
+## 2026-12-10 Main 权重验收
 
-The read-only [`scripts/audit_checkpoint_lfs.py`](../scripts/audit_checkpoint_lfs.py)
-checks the expected SHA against
-the pointer OID and looks for the object in the Git LFS object cache. At this
-2026-12-05 audit, 0 of 7 inspected checkpoint artifacts is runtime-ready. The
-Generator v9, Verifier v7 encoder/head, Repair v6, and Trace v1 pointers match
-their locked OIDs, but their object files are absent; `git lfs` is not installed.
-The Flan-T5 base model and the independent no-feedback v4 Repair checkpoint
-are also absent. Therefore no local V6 model replay or weight-content SHA
-verification was performed. The formal V4 result records remain archived and
-were audited from their per-example output files; they were not regenerated.
-Machine-readable findings are saved in
-[`checkpoint_lfs_audit_20261205.json`](../results/checkpoint_lfs_audit_20261205.json).
+以 main `162b1be52d3ca13d907e892b1acfb02d004d58ff` 为基线。五项资产的 LFS OID 均与锁定配置及本页记录一致。Movement Head 已下载并物化，经实际字节校验。其余四项只收到部分对象。见[验收状态、完整 SHA 与复现命令](WEIGHT_ACCEPTANCE_20261210.md)。
+
+当前反馈主流程使用 Generator v9、Verifier v7 encoder/head、Flan-T5-base 和 Resume Trace Repair v6。锁定的历史对照仍引用独立 V4 no-feedback 权重。单独的 Independent V6 No-feedback 实验保留原始摘要与 checkpoint SHA，属于历史对照证据，当前主流程没有该权重的交付依赖。逐样本输出与实际权重未在本次验收中验证。
 
 ## Requests for owners before final publication
 
@@ -77,8 +68,7 @@ environment for the December 1 work.
   `c125...` checkpoint pointer is the exact weight used by both V4 result runs.
 - **Member C:** provide the V4 feedback Repair training hyperparameters and
   hardware/software record; provide the V6 Repair training GPU model and
-  PyTorch/Transformers versions; and confirm the provenance/location of the
-  V4 and V6 no-feedback baseline checkpoint objects.
+  PyTorch/Transformers versions; and confirm the location of the V4 no-feedback checkpoint if the historical comparison needs replay.
 
 Until these details are supplied, the missing fields remain explicitly
 unverified and should not be filled from later runs.

@@ -1,4 +1,4 @@
-"""Reproduce the independent Repair V6 no-feedback baseline."""
+"""Reproduce the historical independent Repair V6 no-feedback baseline."""
 
 import argparse
 import json

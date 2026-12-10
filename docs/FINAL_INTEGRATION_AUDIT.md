@@ -22,7 +22,7 @@ ID/OOD Direct 使用冻结候选。真实 Generator 组使用 Generator v9 生�
 
 ## 外部证据
 
-本机审计核实六个匹配的 LFS 指针、一个未提供的 V4 独立 baseline 路径，七个检查项中零个可本地加载。Git LFS 客户端和对象缓存未提供。B 的三条 Dev 实跑与 C 的 Executor smoke 是归档证据。本次本地两种模式的 smoke 使用符号或确定性组件。
+12 月 10 日以当前 main 重新获取五项主流程 LFS 权重。Movement Head 已物化且实际 SHA-256 通过，另外四项只完成部分传输，本次真实 Dev smoke 仍阻塞。12 月 6 日的 C Executor smoke 与 B 的三条 Dev 实跑继续作为历史证据。[下载日志与复现命令](WEIGHT_ACCEPTANCE_20261210.md)
 
 - B 提供作业 909760 的 `obstacle_pairs_v5` Train1000、Dev50、构建代码和 150 对映射。若仍保留 Trace v1 历史可复现要求，提供原作业的 checkpoint、GPU 和软件版本凭证。
-- C 提供独立 V6 no-feedback 的逐样本记录、可访问的 checkpoint 和训练作业证据。还需确认原 V4 独立 no-feedback 的实际权重位置，以及 Resume Trace v6 的训练 GPU 与软件日志。已归档的 SHA、参数和推理环境见 [模型溯源](MODEL_PROVENANCE.md)。
+- 历史独立 V6 no-feedback 的证据仍限于已归档摘要，当前无单独权重交付要求。若要复核历史数值，可补原始逐样本输出。历史 V4 独立模型的实际权重位置和 Resume Trace v6 的训练环境仍未核实。已归档的 SHA、参数和推理环境见 [模型溯源](MODEL_PROVENANCE.md)。
