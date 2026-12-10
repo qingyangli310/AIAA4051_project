@@ -1,0 +1,106 @@
+name: Project 6 model acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/project6-weight-acceptance]
+    paths: [.github/workflows/weight-acceptance.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  dev-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch, materialize and hash locked assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p weight-evidence
+          git lfs version | tee weight-evidence/download.log
+          df -h . | tee -a weight-evidence/download.log
+          git lfs install --local
+          git config --local lfs.concurrenttransfers 1
+          export GIT_LFS_PROGRESS="$PWD/weight-evidence/progress.log"
+          python - <<'PY' | tee -a weight-evidence/download.log
+          from scripts.audit_checkpoint_lfs import audit
+          import subprocess
+
+          for item in audit()["artifacts"][:5]:
+              path = item["path"]
+              if item["runtime_ready"]:
+                  continue
+              print(f"Fetching {path}", flush=True)
+              subprocess.run(["git", "lfs", "fetch", "--include=" + path, "--exclude=", "origin", "HEAD"], check=True)
+              subprocess.run(["git", "lfs", "checkout", path], check=True)
+          PY
+          python scripts/audit_checkpoint_lfs.py --output weight-evidence/weights.json > /dev/null
+          python - <<'PY'
+          import json
+
+          report = json.load(open("weight-evidence/weights.json"))
+          for item in report["artifacts"][:5]:
+              if item["working_tree_sha256"] != item["expected_sha256"] or not item["runtime_ready"]:
+                  raise SystemExit(f"Missing or incorrect materialized weight: {item['path']}")
+              print(item["working_tree_sha256"], item["path"])
+          PY
+      - name: Install CPU inference environment
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install -r requirements-project6.txt
+          python -m pip freeze > weight-evidence/environment.txt
+      - name: Run real feedback smoke on three locked Dev inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/run_v6_locked_evaluation.py --stage smoke --feedback-smoke \
+            --device cpu --output-root weight-evidence | tee weight-evidence/smoke.log
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from src.executor.executor import execute_plan
+
+          root = Path("weight-evidence")
+          folder = root / "pipeline_v6_feedback_smoke"
+          report = json.loads((folder / "report.json").read_text())
+          rows = [json.loads(line) for line in (folder / "records.jsonl").read_text().splitlines()]
+          conditions = ("direct", "self_feedback", "executor_feedback")
+          assert report["summary"]["input_rows"] == report["summary"]["completed_rows"] == len(rows) == 3
+          assert report["summary"]["error_rows"] == 0
+          assert report["verifier_mode"] == "text_v9" and not report["symbolic_reference"]
+          calls = []
+          for idx, row in enumerate(rows, 1):
+              assert row["status"] == "ok" and row["generation"]["parse_success"] is True
+              assert row["branches"]["self_feedback"]["verification"]["parse_success"] is True
+              for name in conditions:
+                  branch = row["branches"][name]
+                  assert execute_plan(row["grid"], branch["repaired_plan"]) == branch["final_result"]
+                  repair = branch["repair"]
+                  if repair and repair.get("decoding_candidates"):
+                      calls.append({"row": idx, "condition": name, "candidates": len(repair["decoding_candidates"]),
+                                    "parse_success": repair["parse_success"], "success": branch["final_result"]["success"]})
+          evidence = {"rows": len(rows), "verifier_calls": len(rows),
+                      "successes": {name: sum(row["branches"][name]["final_result"]["success"] for row in rows)
+                                    for name in conditions},
+                      "repair_calls": calls}
+          (root / "smoke_acceptance.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          print(json.dumps(evidence, indent=2))
+          assert calls, "No neural repair recorded. Run a separate integration probe."
+          PY
+      - name: Preserve hashes and smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project6-weight-acceptance
+          path: weight-evidence/
