@@ -1,0 +1,13 @@
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   58G   87G  40% /
+Fetching artifacts/generation_trace_v9/checkpoint-final/model.safetensors
+Checking out LFS objects: 100% (1/1), 990 MB | 0 B/s, done.
+Fetching artifacts/verifier_v7/checkpoint-best/model.safetensors
+Checking out LFS objects: 100% (1/1), 438 MB | 0 B/s, done.
+Fetching artifacts/verifier_v7/checkpoint-best/step_head.safetensors
+Checking out LFS objects: 100% (1/1), 16 KB | 0 B/s, done.
+Fetching artifacts/repair_v6_resume/checkpoint-final/model.safetensors
+Checking out LFS objects: 100% (1/1), 495 MB | 0 B/s, done.
+Fetching external/flan-t5-base/model.safetensors
+Checking out LFS objects: 100% (1/1), 990 MB | 0 B/s, done.

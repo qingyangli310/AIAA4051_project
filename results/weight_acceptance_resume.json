@@ -1,0 +1,88 @@
+{
+  "protocol_id": "project6-v9-v9-v6-posthoc-20261201",
+  "evaluation_status": "posthoc_exposed_test",
+  "git_lfs_cli_available": true,
+  "actual_weight_files_runtime_ready": 1,
+  "artifacts": [
+    {
+      "label": "Generator v9 model",
+      "path": "artifacts/generation_trace_v9/checkpoint-final/model.safetensors",
+      "expected_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+      "working_tree_state": "lfs_pointer_matches",
+      "pointer_sha256": "bbf45876009d69b0907a36066ae55404496f34455175f18c3ae934df49aafaf9",
+      "pointer_size_bytes": 990345064,
+      "working_tree_sha256": null,
+      "lfs_object_present": false,
+      "lfs_object_sha256": null,
+      "hash_matches": true,
+      "runtime_ready": false,
+      "status": "pointer_only_lfs_object_missing",
+      "preserved_prefix_bytes": 175579858
+    },
+    {
+      "label": "Verifier v7 model",
+      "path": "artifacts/verifier_v7/checkpoint-best/model.safetensors",
+      "expected_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+      "working_tree_state": "lfs_pointer_matches",
+      "pointer_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+      "pointer_size_bytes": 438527384,
+      "working_tree_sha256": null,
+      "lfs_object_present": false,
+      "lfs_object_sha256": null,
+      "hash_matches": true,
+      "runtime_ready": false,
+      "status": "pointer_only_lfs_object_missing",
+      "preserved_prefix_bytes": 79526936
+    },
+    {
+      "label": "Verifier v7 movement head",
+      "path": "artifacts/verifier_v7/checkpoint-best/step_head.safetensors",
+      "expected_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+      "working_tree_state": "materialized_hash_matches",
+      "pointer_sha256": null,
+      "pointer_size_bytes": null,
+      "working_tree_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+      "lfs_object_present": false,
+      "lfs_object_sha256": null,
+      "hash_matches": true,
+      "runtime_ready": true,
+      "status": "materialized_hash_matches"
+    },
+    {
+      "label": "Repair v6 model",
+      "path": "artifacts/repair_v6_resume/checkpoint-final/model.safetensors",
+      "expected_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+      "working_tree_state": "lfs_pointer_matches",
+      "pointer_sha256": "aaa1a63abf0da7fa18c972113f002f42b11d7538c77d179cef308e6d416ebbea",
+      "pointer_size_bytes": 495189552,
+      "working_tree_sha256": null,
+      "lfs_object_present": false,
+      "lfs_object_sha256": null,
+      "hash_matches": true,
+      "runtime_ready": false,
+      "status": "pointer_only_lfs_object_missing",
+      "preserved_prefix_bytes": 73416704
+    },
+    {
+      "label": "Flan-T5 base model",
+      "path": "external/flan-t5-base/model.safetensors",
+      "expected_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+      "working_tree_state": "lfs_pointer_matches",
+      "pointer_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+      "pointer_size_bytes": 990345061,
+      "working_tree_sha256": null,
+      "lfs_object_present": false,
+      "lfs_object_sha256": null,
+      "hash_matches": true,
+      "runtime_ready": false,
+      "status": "pointer_only_lfs_object_missing",
+      "preserved_prefix_bytes": 37471740
+    }
+  ],
+  "resume_attempt": {
+    "client": "git-lfs 3.8.1 arm64",
+    "per_object_seconds": 90,
+    "result": "four unfinished transfers preserved using LFS .part naming",
+    "local_smoke_rows": 0
+  }
+}

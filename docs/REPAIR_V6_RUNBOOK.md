@@ -110,6 +110,8 @@ failures; adding those requires a new data hash and separate training run.
 
 ### Independent V6 no-feedback baseline
 
+Historical reproduction only. The current feedback pipeline has no dependency on this checkpoint. The summary and its hashes remain archived. Per-sample output and materialized weights were not verified in the December 10 closeout.
+
 The final V6 report uses the independently trained **Repair v6 no-feedback**
 checkpoint. Evaluate it with `scripts/run_v6_independent_no_feedback.py`.
 The December 1 locked runner reproduces the archived pipeline with its original
@@ -144,6 +146,10 @@ existing independent checkpoint, pass its directory to `--checkpoint`.
 The runner checks input hashes and writes the checkpoint hash to each report.
 The archived counts are 78/100 (Dev100), 122/162 (ID), and 122/162 (OOD).
 ID and OOD use the previously exposed frozen candidates.
+
+### Three-model Dev smoke
+
+Use `--stage smoke --feedback-smoke` with the same five locked assets and a fresh output root. This runs Direct, Self-feedback and Executor-feedback on three Dev rows. The Self-feedback branch calls Text Verifier v9. The Executor-feedback branch uses Canonical Executor for diagnosis. See [weight acceptance and commands](WEIGHT_ACCEPTANCE_20261210.md).
 
 ### Final Executor-feedback smoke run
 

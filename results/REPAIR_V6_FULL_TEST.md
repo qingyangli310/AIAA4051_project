@@ -3,7 +3,7 @@
 The selected system uses Repair v6 Resume Trace with Executor-feedback. The
 final report uses the **independently trained Repair v6 no-feedback checkpoint**
 as its no-feedback baseline. That baseline was evaluated separately on the
-same frozen ID/OOD candidates.
+same frozen ID/OOD candidates. The independent V6 baseline is an archived experiment. Its summary and recorded hashes remain available. Its per-sample output and actual weight bytes were not verified, and the selected feedback pipeline has no dependency on that checkpoint.
 
 All three original pipeline runs completed on 2026-12-01 with 162/162 rows and zero
 row-level runtime errors. Every model was inferred live. No archived Verifier

@@ -1,0 +1,52 @@
+{
+  "verified_source_commit": "c45eac0dea6382591f80622a8ebe26ac0791c8dd",
+  "github_actions_run": 48478649759,
+  "dev_input_sha256": "3d143c9e07f1d680f7ae343c174f43dbaee4de1cb88670b5a5b7fd62fb047d82",
+  "scope": "dev",
+  "error_rows": 0,
+  "checkpoint_directories": {
+    "generator": "/home/runner/work/AIAA4051_project/AIAA4051_project/artifacts/generation_trace_v9/checkpoint-final",
+    "verifier": "/home/runner/work/AIAA4051_project/AIAA4051_project/artifacts/verifier_v7/checkpoint-best",
+    "repair": "/home/runner/work/AIAA4051_project/AIAA4051_project/artifacts/repair_v6_resume/checkpoint-final",
+    "repair_no_feedback": null
+  },
+  "text_verifier": {
+    "base_checkpoint": "/home/runner/work/AIAA4051_project/AIAA4051_project/external/flan-t5-base",
+    "base_flan_sha256": "1dfb70afdcedceb9f9fae2f9b68e004ad934361fb35b9b2bd50b45ea90790fc8",
+    "movement_sha256": "70d2bc4aa8ae9296bf7a019fc26a8e176afc0b3f04a1e936f4d4d13dbeb582c2",
+    "movement_head_sha256": "73587dccdb34b1eddf49c51b5f7cc92d0888a862035139f6357f528886d90c35",
+    "coordinate_threshold": -0.2637810707092285
+  },
+  "archived_file_sha256": {
+    "download.log": "e597637bf9f2a23e541cf2f23962061d776069146b1a970f246dafc21ebb0b27",
+    "environment.txt": "7988c6483e95de90b831f554714d430b6ec327a64f8f8cb515284004707a4450",
+    "records.jsonl": "7d789d91ce1f2126de533582506a11cd41c245f349ca0929e7d9c85eb6680432",
+    "report.json": "d46c831a0bc4d121c32254d5ac37726f49e9f1b734c11d9f379c3875067f0367",
+    "smoke_acceptance.json": "2ab9c5314dbd3f9b4c74e7bb76770cd25bd678e03debad9f025e17031907756c",
+    "weights.json": "415d1d8467df5b07cb75c59992f08cfd23490afe17bbf78fe0edce5ba0cc1e60"
+  },
+  "local_executor_branch_replays": 9,
+  "rows": 3,
+  "verifier_calls": 3,
+  "successes": {
+    "direct": 2,
+    "self_feedback": 3,
+    "executor_feedback": 3
+  },
+  "repair_calls": [
+    {
+      "row": 1,
+      "condition": "self_feedback",
+      "candidates": 4,
+      "parse_success": true,
+      "success": true
+    },
+    {
+      "row": 1,
+      "condition": "executor_feedback",
+      "candidates": 4,
+      "parse_success": true,
+      "success": true
+    }
+  ]
+}

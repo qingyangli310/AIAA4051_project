@@ -14,15 +14,15 @@ Audit date: 2026-12-06. Baseline: latest fetched `main` at `a2aa86a128f797e2126d
 | V4 formal records | PASS | Existing read-only audit replays candidate plus five conditions for ID/OOD; no run-error rows; Direct is Dataset Candidate, not Direct Generation. Historical formal status retained. |
 | V6 archive/config | PASS | All three summaries recomputed from archived rows, including feasibility, optimality, repair and verifier metrics. BFS references, Executor results and Verifier fingerprints verified. See [final integration audit](FINAL_INTEGRATION_AUDIT.md) for runtime and checkpoint limits. |
 | V9 vs Trace paired analysis | PASS | 162 pairs per split; repaired output paired stats and McNemar archived separately; fixed Repair v4 estimand, post-hoc limitation explicit. |
-| Model assets | BLOCKED | Git LFS CLI/object store unavailable; 0/7 inspected assets runtime-ready in this checkout. Pointers are not weights. No model inference replay performed. |
-| Generator/TextVerifier/Repair live E2E | BLOCKED | Real weights unavailable; only static interface checks and the repository's existing Mock/smoke tests can run. |
-| CI / PR | BLOCKED | Branch push succeeded, but GitHub Actions reported no push runs and the GitHub integration rejected PR creation with HTTP 403 (`Resource not accessible by integration`). Local `gh` auth is invalid. Create the PR from the branch URL below; then record CI. |
+| Model assets | PASS | GitHub runner materialized and hashed all five locked assets. Four local downloads remain partial. [Evidence](WEIGHT_ACCEPTANCE_20261210.md). |
+| Generator/TextVerifier/Repair live E2E | PASS | GitHub CPU runner completed 3 Dev rows, 3 learned Verifier calls and 2 real Repair calls. Direct 2/3, Self-feedback 3/3, Executor-feedback 3/3. Nine terminal results replayed independently. |
+| Main CI | PASS | The integration baseline passed [GitHub Actions run 48203437878](https://github.com/qingyangli310/AIAA4051_project/actions/runs/48203437878). |
 
 ## Version and experiment boundaries
 
 - V4 stays the historical formal record. V5 stays Development diagnostics.
 - V6 is the recommended current system identity, but all ID/OOD metrics remain `posthoc_exposed_test`; no new blind-test claim is made.
-- Preserve Direct, Self-feedback, Executor-feedback, and Independent no-feedback as separate conditions. V6 no-feedback continues to use the independent no-feedback v4 checkpoint.
+- The current feedback smoke uses Direct, Self-feedback and Executor-feedback. The original locked V6 archive includes the independent V4 no-feedback checkpoint. The separately archived Independent V6 No-feedback experiment is historical evidence and has no current checkpoint delivery requirement.
 - Do not combine V4 and V6 counts. Do not treat V4 Dataset Candidate Direct as Generator Direct Generation.
 - The V9 vs Trace comparison holds the Repair v4 checkpoint and candidate inputs fixed. It is not a whole-system causal estimate.
 
@@ -38,7 +38,7 @@ The ID/OOD Direct values are **Direct Candidate** (the corrupted input path); th
 
 ## Remaining external items
 
-- Obtain/materialize exact pinned LFS/model assets with authorized access, then run a Dev-only E2E smoke test. Do not use exposed ID/OOD to choose settings.
+- Local workstation weights need further transfer for local inference. GitHub runner download and real Dev inference passed.
 - B: identify the exact Trace v1 checkpoint used and training GPU/software versions if available; record the formal approval/history for the baseline-to-Flan pipeline transition.
 - C: supply missing Repair v4 hyperparameters/hardware and V6 training GPU/software versions; confirm no-feedback checkpoint provenance. Existing information is indexed in `docs/MODEL_PROVENANCE.md` and should not be requested again.
 

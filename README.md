@@ -3,7 +3,9 @@
 工程交付入口：[最终验收](docs/FINAL_ACCEPTANCE_REPORT.md)、[整合审计](docs/FINAL_INTEGRATION_AUDIT.md)、[分支迁移](docs/FINAL_BRANCH_MIGRATION_REPORT.md)。历史锁定四条件里使用独立 V4 no-feedback。另行训练的 V6 独立模型有单独摘要，不能用于替换归档条件。
 
 
-## Recommended post-hoc system (2026-12-06)
+## Recommended post-hoc system
+
+[December 10 LFS and Dev smoke acceptance](docs/WEIGHT_ACCEPTANCE_20261210.md) tracks the five weights required by the feedback pipeline. The separately archived independent V6 no-feedback experiment has no current weight delivery requirement.
 
 The repository's recommended current model lineup is Generator v9 + Text
 Verifier v9 + Resume Trace Repair v6, with the canonical Executor as the final

@@ -176,13 +176,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verifier-base-checkpoint", type=Path)
     parser.add_argument("--repair-checkpoint", type=Path)
     parser.add_argument("--no-feedback-repair-checkpoint", type=Path)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--feedback-smoke", action="store_true",
+                      help="Exercise learned and Executor feedback on three Dev rows.")
+    mode.add_argument(
         "--executor-only", action="store_true",
         help="Run the selected Executor-feedback branch without historical baselines.",
     )
     parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args(argv)
-    if args.executor_only and args.no_feedback_repair_checkpoint is not None:
+    if args.feedback_smoke and args.stage != "smoke":
+        parser.error("--feedback-smoke requires --stage smoke")
+    if (args.executor_only or args.feedback_smoke) and args.no_feedback_repair_checkpoint is not None:
         parser.error("--no-feedback-repair-checkpoint is only used by the archived comparison")
 
     config_path = resolve_path(args.config)
@@ -225,7 +230,12 @@ def main(argv: list[str] | None = None) -> int:
         "Flan-T5 base checkpoint",
     )
     baseline_args = []
-    conditions = ["executor_feedback"] if args.executor_only else config["conditions"]
+    if args.feedback_smoke:
+        conditions = ["direct", "self_feedback", "executor_feedback"]
+    elif args.executor_only:
+        conditions = ["executor_feedback"]
+    else:
+        conditions = config["conditions"]
     if "no_feedback" in conditions:
         no_feedback_spec = config["no_feedback_repair"]
         no_feedback_checkpoint = _path_override(
@@ -243,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         ]
 
     output_root = resolve_path(args.output_root)
-    variant = "executor" if args.executor_only else "live"
+    variant = "feedback" if args.feedback_smoke else "executor" if args.executor_only else "live"
     output = output_root / f"pipeline_v6_{variant}_{stage}"
     if output.exists():
         raise FileExistsError(f"refusing to overwrite existing output: {output}")
